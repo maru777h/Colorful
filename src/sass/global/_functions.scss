@@ -1,0 +1,7 @@
+@use "sass:map";
+// @use "./variables" as global;
+
+// rem計算
+@function rem($font-size-px) {
+  @return calc($font-size-px / 16 * 1rem);
+}

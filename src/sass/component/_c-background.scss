@@ -1,0 +1,85 @@
+@use "../global" as global;
+@use "sass:map";
+
+.c-background {
+}
+
+.c-background--page-top {
+  position: relative;
+  z-index: map.get(global.$layer, default);
+  margin-top: global.$header-height-pc; // bodyにつけるべき？
+
+  @include global.down(tb) {
+    margin-top: global.$header-height-sp;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: map.get(global.$layer, default) - 2;
+    top: - global.$header-height-pc;
+    left: 0;
+    display: block;
+    width: calc(1352px / global.$width-frame-pc * 100%);
+    height: 433px;
+    background-image: url(../img/deco_page-header_pc.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    @include global.down(tb) {
+      top: - global.$header-height-sp;
+      // top: -global.$header-height-sp;
+      width: 100%;
+      height: 277px;
+      background-image: url(../img/deco_page-header_sp.png);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 100%;
+    }
+  }
+}
+
+.c-background--page-section {
+  position: relative;
+  z-index: map.get(global.$layer, default);
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: map.get(global.$layer, default) - 2;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 520px;
+    background-image: url(../img/deco_page-section_pc.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    @include global.down(tb) {
+      background-image: url(../img/deco_page-header_sp.png);
+      height: 277px;
+    }
+  }
+}
+
+.c-background--dot {
+  // 直径1px、間隔5px（調整可）
+  background-image: radial-gradient(
+    circle,
+    rgba(global.$color-primary-500, 0.1) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 5px 5px;
+}
+
+.c-background--primary-50 {
+  background-color: global.$color-primary-50;
+}
+
+.c-background--reverse {
+  &::before {
+    transform: scaleX(-1);
+  }
+}

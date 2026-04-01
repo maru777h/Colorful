@@ -1,0 +1,60 @@
+@use "../global" as global;
+
+.p-faq {}
+
+.p-faq__content {
+  display: grid;
+  gap: 64px;
+
+  @include global.down(tb) {
+    gap: 42px;
+  }
+}
+
+.p-faq__list {
+  display: grid;
+  gap: 40px;
+
+  @include global.down(tb) {
+    gap: 32px;
+  }
+}
+
+.p-faq__item {
+  display: grid;
+  gap: 16px;
+  padding-inline: 24px;
+
+  @include global.down(tb) {
+    padding-inline: 0;
+  }
+}
+
+.p-faq__term {
+  display: flex;
+  gap: 8px;
+  padding-block: 4px calc(12px - 2px);
+  padding-inline: 24px;
+  border-bottom: 2px solid global.$color-primary-500;
+  color: global.$color-gray-900;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    padding-inline: 16px;
+  }
+
+  &::before {
+    content: 'Q. ';
+    color: global.$color-primary-500;
+  }
+}
+
+.p-faq__description {
+  padding-block: 4px;
+  padding-inline: 24px;
+
+  @include global.down(tb) {
+    padding-inline: 16px;
+  }
+}

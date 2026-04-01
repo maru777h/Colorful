@@ -1,0 +1,26 @@
+@use "../global" as global;
+
+.u-hidden {
+}
+
+.u-hidden-tb {
+  @include global.down(tb) {
+    display: none;
+  }
+}
+
+// PC時に非表示
+.u-hidden-pc {
+  display: none;
+
+  @include global.down("sp") {
+    display: block;
+  }
+}
+
+// スマホ時に非表示
+.u-hidden-sp {
+  @include global.down("sp") {
+    display: none;
+  }
+}

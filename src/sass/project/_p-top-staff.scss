@@ -1,0 +1,45 @@
+@use "../global" as global;
+
+.p-top-staff {
+  position: relative;
+
+  &.c-background--page-section {
+    &::before {
+      background-image: url(../img/bg-left-large.png);
+      height: 640px;
+
+      @include global.down("sp") {
+        background-image: url(../img/bg-left-small.png);
+        height: 277px;
+      }
+    }
+  }
+}
+
+.p-top-staff__inner {
+  width: min(100% - 48px, 752px);
+  margin-inline: auto;
+}
+
+.p-top-staff__contents {
+}
+
+.p-top-staff__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 24px;
+
+  @include global.down("sp") {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
+  }
+
+  .c-staff-card--row {
+    grid-column: span 2;
+
+    @include global.down("sp") {
+      grid-column: auto;
+    }
+  }
+}

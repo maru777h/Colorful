@@ -1,0 +1,9 @@
+@use "sass:map";
+@use "./variables" as global;
+
+// media-query
+@mixin down($breakpoint: tb) {
+  @media #{map.get(global.$breakpoints, $breakpoint)} {
+    @content;
+  }
+}

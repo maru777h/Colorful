@@ -1,0 +1,80 @@
+@use "../global" as global;
+
+.p-footer-contact-thanks-text {
+  color: global.$color-gray-900;
+  text-align: center;
+
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    font-size: global.rem(18);
+  }
+}
+
+.p-footer-contact-thanks-button {
+  display: flex;
+  justify-content: center;
+}
+
+.p-footer-contact-thanks-notes {
+  display: grid;
+  gap: 64px;
+  padding-block: 64px 120px;
+
+  @include global.down(tb) {
+    gap: 42px;
+    padding-block: 42px 64px;
+  }
+}
+
+.p-footer-contact-thanks-notes__content {
+  border-radius: 4px;
+  border: 2px solid global.$color-primary-500;
+  // overflow: hidden;
+}
+
+.p-footer-contact-thanks-notes__heading {
+  padding-block: calc(8px - 2px) 8px;
+  padding-inline: calc(32px - 2px);
+  color: global.$color-white;
+  text-align: center;
+  font-size: global.rem(20);
+  font-weight: global.$font-weight-bold;
+  background-color: global.$color-primary-500;
+
+  @include global.down(tb) {
+    padding-block: calc(8px - 2px) 8px; // このページだけ違う
+    font-size: global.rem(18);
+  }
+}
+
+.p-footer-contact-thanks-notes__list {
+  padding-block: 24px calc(24px - 2px);
+  padding-inline: calc(32px - 2px);
+  border-radius: 0 0 4px 0;
+}
+
+.p-footer-contact-thanks-notes__item {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+
+  + .p-footer-contact-thanks-notes__item {
+    margin-top: 8px;
+  }
+
+  @include global.down(tb) {
+    font-size: global.rem(14);
+  }
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    margin-top: global.rem(10);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: global.$color-primary-500;
+  }
+}

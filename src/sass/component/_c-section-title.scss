@@ -1,0 +1,59 @@
+@use "../global" as global;
+
+.c-section-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-inline: auto;
+  width: fit-content;
+  text-align: center;
+  padding-inline: 32px;
+
+  @include global.down(sp) {
+    width: 100%;
+    padding-block: 24px;
+    padding-inline: 0;
+  }
+}
+
+.c-section-title__en {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  width: 100%;
+  color: global.$color-main;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-medium;
+  line-height: global.$line-height-label;
+  text-transform: uppercase;
+
+  @include global.down(sp) {
+    font-size: global.rem(12);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0; // 右端に配置（値は調整してください）
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px; // 画像サイズに合わせて調整
+    height: 80px;
+    background: url("../img/icon-section-title.png") no-repeat center / contain;
+    z-index: -1; // 文字の後ろに
+  }
+}
+
+.c-section-title__ja {
+  display: block;
+  color: global.$color-gray-900;
+  font-size: global.rem(28);
+  font-weight: global.$font-weight-bold;
+  line-height: global.$line-height-heading;
+
+  @include global.down(sp) {
+    font-size: global.rem(20);
+  }
+}

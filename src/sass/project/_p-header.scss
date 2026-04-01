@@ -1,0 +1,158 @@
+@use "../global" as global;
+@use "sass:map";
+
+.p-header {
+  position: fixed;
+  z-index: map.get(global.$layer, header);
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-inline: auto;
+  padding-block: 24px;
+  width: min(100% - 24px * 2, global.$width-content-pc);
+
+  @include global.down(tb) {
+    padding-block: 12px;
+    max-height: 100vh;
+  }
+}
+
+.p-header__inner {
+  position: relative;
+  z-index: map.get(global.$layer, header) + 1;
+  margin-inline: auto;
+  padding-block: 12px;
+  padding-inline: 24px;
+  border-radius: 12px;
+  background-color: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  @include global.down(tb) {
+    padding-block: 4px;
+    padding-inline: 16px;
+  }
+}
+
+.p-header__content {
+  display: flex;
+  align-items: center;
+
+  @include global.down(tb) {
+    display: block;
+  }
+}
+
+.p-header__logo {
+  display: flex;
+  align-items: center;
+  max-width: 160px;
+
+  @include global.down(tb) {
+    max-width: 120px;
+    min-height: calc(48px - 4px * 2);
+  }
+
+  img {
+  }
+}
+
+.p-header__drawer {
+  display: contents;
+
+  @include global.down(tb) {
+    display: none;
+    transition: opacity 0.3s;
+
+    &.is-checked {
+      display: block;
+    }
+  }
+}
+
+.p-header__drawer-inner {
+  display: contents;
+
+  @include global.down(tb) {
+    display: block;
+    overflow-y: auto;
+    max-height: calc(100vh - 12px * 2 - 4px * 2 - 48px);
+  }
+}
+
+.p-header__buttons {
+  display: flex;
+  gap: min(calc(16px / global.$width-frame-pc * 100vw), 16px);
+  margin-left: auto;
+
+  @include global.down(tb) {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 24px;
+    padding-bottom: calc(32px - 12px);
+    padding-inline: 24px;
+    width: 100%;
+  }
+
+  .c-button {
+    width: calc(163px / global.$width-frame-pc * 100vw);
+    max-width: 163px;
+    min-width: fit-content;
+    min-height: 42px;
+    white-space: nowrap;
+
+    @include global.down(tb) {
+      width: 100%;
+      max-width: none;
+      min-width: none;
+      min-height: 42px;
+    }
+  }
+}
+
+.p-header__toggle {
+  position: absolute;
+  z-index: 41;
+  z-index: map.get(global.$layer, drawer) + 1;
+  top: 9px;
+  right: 16px;
+  display: none;
+
+  @include global.down(tb) {
+    display: grid;
+  }
+}
+
+.p-header__overlay {
+  position: absolute;
+  z-index: map.get(global.$layer, header) - 1;
+  top: 0;
+  left: -24px;
+
+  &.is-checked {
+    &::after {
+      visibility: visible;
+      opacity: 1;
+      transition:
+        opacity 0.5s,
+        visibility 0s linear 0s;
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: map.get(global.$layer, drawer) - 1;
+    top: 0;
+    left: 0;
+    // left: 50%;
+    // transform: translateX(-50%);
+    width: 100vw;
+    height: 100vh;
+    background-color: global.$color-primary-100;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.5s,
+      visibility 0s linear 0.5s;
+  }
+}

@@ -1,0 +1,7 @@
+@use "../global" as global;
+
+.l-test {
+  margin-inline: auto;
+  padding-block: 100px;
+  width: min(100% - 20px * 2, 1140px);
+}

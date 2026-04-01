@@ -1,0 +1,221 @@
+@use "../global" as global;
+
+.p-top-fv {
+  position: relative;
+  padding-block: 220px 255px;
+  background: global.$color-background;
+  z-index: 5;
+
+  @include global.down("sp") {
+    padding-block: 88px 0;
+  }
+
+  // 背景
+  &.c-background--page-top {
+    margin-top: 0;
+    &::before {
+      top: 0;
+    }
+  }
+}
+
+.p-top-fv__inner {
+}
+
+.p-top-fv__contents {
+  position: relative;
+  @include global.down("sp") {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+}
+
+.p-top-fv__content {
+  position: relative;
+  padding-left: clamp(5px, 8.767vw - 58.24px, 64px);
+  z-index: global.$z-index-header; //20
+  @include global.down("sp") {
+    padding-inline: 0;
+  }
+
+  img {
+    width: 444px;
+    height: auto;
+  }
+}
+
+.p-top-fv__content-label {
+  display: inline-block;
+  color: global.$color-white;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+  line-height: 1.4; /* 19.6px */
+  padding: var(--Spacing-Base-4, 4px) var(--Spacing-Base-16, 16px);
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-primary-500;
+}
+
+.p-top-fv__content-title--sub {
+  color: global.$color-gray-900;
+  font-weight: global.$font-weight-bold;
+  margin-top: 4px;
+  font-size: clamp(
+    14px,
+    calc(14px + (16 - 14) * (100vw - 767px) / (1440 - 767)),
+    16px
+  );
+  line-height: 1.723; //1.7->1.723
+}
+
+.p-top-fv__content-title--main {
+  color: global.$color-gray-900;
+  font-size: global.rem(42);
+  font-weight: global.$font-weight-bold;
+  line-height: 1.5; /* 63px */
+  margin-top: 7px; //8->7
+
+  @include global.down("sp") {
+    font-size: global.rem(32);
+  }
+}
+
+.p-top-fv__content-text {
+  color: global.$color-gray-900;
+  font-weight: global.$font-weight-medium;
+  margin-top: 12px;
+
+  @include global.down("sp") {
+    font-size: global.rem(14);
+  }
+}
+
+.p-top-fv__button-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+
+  @include global.down("sp") {
+    display: none;
+  }
+}
+
+.p-top-fv__button--contact {
+  padding: 11px 39.5px;
+}
+
+.p-top-fv__button--reserve {
+  padding: 11px 32.5px;
+}
+
+.p-top-fv__image {
+  position: absolute;
+  top: clamp(-100px, -8.915vw + 28.38px, -40px);
+  right: 0;
+  max-width: 946px;
+  height: auto;
+  z-index: global.$z-index-footer; //10
+
+  @include global.down("sp") {
+    display: block;
+    position: static;
+    width: 100%;
+    margin-top: 16px;
+  }
+  img {
+    aspect-ratio: 946/656;
+    object-fit: cover;
+    border-radius: var(--Spacing-Base-12, 12px);
+
+    @include global.down("sp") {
+      aspect-ratio: 342/245;
+    }
+  }
+}
+
+.p-top-fv__news-wrap {
+  position: relative;
+}
+
+.p-top-fv__news-card {
+  position: absolute;
+  max-width: clamp(440px, 25.41vw + 245.1px, 611px);
+  padding: 32px 32px 32px clamp(32px, 17.53vw - 102.48px, 150px);
+  border-radius: 15px;
+  // border-radius: 0 var(--Spacing-Base-4, 4px) var(--Spacing-Base-4, 4px) 0;
+  background: global.$color-main;
+  margin-top: clamp(36px, 5.663vw - 7.55px, 74px);
+  right: 0;
+  // right: clamp(
+  //   calc(50% - 40px),
+  //   calc(50% + (150 * (100vw - 768px) / (1440 - 768)) - 40px),
+  //   calc(50% + 110px)
+  // );
+  z-index: global.$z-index-header; //20
+  color: global.$color-base;
+
+  @include global.down("sp") {
+    position: relative;
+    max-width: 100%;
+    padding: 24px 32px 24px 24px;
+    margin-top: 16px;
+    right: 0;
+  }
+}
+
+.p-top-fv__news-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p-top-fv__news-card__item {
+}
+
+.p-top-fv__news-card__link {
+  display: flex;
+  gap: 16px;
+}
+
+.p-top-fv__news-card__date {
+  color: global.$color-gray-700;
+  font-size: global.rem(14);
+  display: flex;
+  gap: 16px;
+
+  &::before {
+    flex-shrink: 0;
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: global.$color-primary-600;
+    margin-top: 10px;
+  }
+}
+
+.p-top-fv__news-card__title {
+  color: global.$color-gray-700;
+  font-size: global.rem(14);
+
+  // text-overflow: ellipsis;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  @include global.down("sp") {
+    -webkit-line-clamp: 1;
+  }
+}
+
+.p-top-fv__more {
+  margin-top: 7px; //12->7
+  text-align: right;
+}
+
+.p-top-fv__more-link {
+  color: global.$color-primary-600;
+  font-size: global.rem(12);
+  font-weight: global.$font-weight-medium;
+}

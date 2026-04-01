@@ -1,0 +1,65 @@
+@use "../global" as global;
+
+.p-entry-pager {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  margin-top: 64px;
+
+  @include global.down(tb) {
+    gap: 42px;
+    margin-top: 42px;
+  }
+}
+
+.p-entry-pager__links {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+}
+
+.p-entry-pager__prev,
+.p-entry-pager__next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: global.$color-primary-500;
+  font-size: global.rem(12);
+  font-weight: global.$font-weight-medium;
+  transition: 0.3s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.p-entry-pager__prev {
+  grid-column: 1;
+
+  &::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background-image: url(../img/icon_pager-arrow.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transform: rotate(180deg);
+  }
+}
+
+.p-entry-pager__next {
+  grid-column: 3;
+
+  &::after {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background-image: url(../img/icon_pager-arrow.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+}
+
+.p-entry-pager__archive {}

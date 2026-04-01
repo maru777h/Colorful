@@ -1,0 +1,25 @@
+@use "../global" as global;
+
+
+.l-container {
+  width: min(100% - 24px * 2, 1140px);
+  margin-inline: auto;
+}
+
+.l-container--narrow {
+  width: min(100% - 24px * 2, global.$width-content-pc-narrow); // min(100% - 24px * 2, 752px)
+
+  @include global.down(tb) {
+    width: min(100% - 24px * 2, global.$width-content-tb); // min(100% - 24px * 2, 600px)
+  }
+}
+
+.l-container--single {
+  margin-inline: auto 0;
+  width: min(100% - 24px * 2, global.$width-content-pc-narrow); // min(100% - 24px * 2, 752px)
+
+  @include global.down(tb) {
+    margin-inline: auto;
+    width: min(100% - 12px * 2, global.$width-content-tb); // min(100% - 12px * 2, 600px) (左右余白が24pxではなく12px)
+  }
+}

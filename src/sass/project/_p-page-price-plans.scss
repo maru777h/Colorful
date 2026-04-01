@@ -1,0 +1,64 @@
+@use "../global" as global;
+
+.p-page-price-plans {
+  .c-section-title {
+    background-color: global.$color-primary-50;
+  }
+}
+
+.p-page-price-plans__content {
+  display: grid;
+  gap: 64px;
+
+  @include global.down(tb) {
+    gap: 42px;
+  }
+}
+
+.p-page-price-plans__list {
+  display: grid;
+  gap: 32px;
+}
+
+.p-page-price-plans__item {
+}
+
+// スクロール：Line-bgの位置調整
+
+.p-page-price-plans {
+  .c-section-title {
+    position: relative;
+    background: global.$color-primary-50;
+    z-index: global.$z-index-header; //20
+  }
+}
+
+.p-page-price-plans {
+  position: relative;
+  .l-scroll-bg {
+    &--left {
+      //768~1440
+      top: clamp(-97px, -14.43vw + 110.86px, 1px);
+
+      //1441~1920
+      @media screen and (min-width: 1441px) {
+        top: 50px;
+        z-index: 0;
+      }
+
+      //396~767
+      @include global.down("sp") {
+        top: clamp(-25px, 109.84px - 17.63vw, 40px);
+      }
+      //~395
+      @media screen and (max-width: 395px) {
+        top: clamp(-20px, 420px - 107.69vw, 1px);
+      }
+    }
+  }
+}
+
+.p-page-price-plans__list {
+  position: relative;
+  z-index: global.$z-index-default;
+}

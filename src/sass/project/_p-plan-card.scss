@@ -1,0 +1,185 @@
+@use "../global" as global;
+
+.p-plan-card {
+  display: grid;
+  gap: 24px;
+  margin-inline: auto;
+  padding-block: 48px;
+  padding-inline: 48px;
+  border-radius: 4px;
+  background: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  @include global.down(tb) {
+    padding-block: 40px;
+    padding-inline: 24px;
+    max-width: 600px;
+  }
+}
+
+.p-plan-card__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  @include global.down(tb) {
+    flex-direction: column;
+  }
+}
+
+.p-plan-card__summary {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 324px;
+
+  @include global.down(tb) {
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+}
+
+.p-plan-card__header {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 16px;
+}
+
+.p-plan-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 8px;
+}
+
+.p-plan-card__tag {
+  padding-block: 8px;
+  padding-inline: 16px;
+  color: global.$color-primary-600;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+  line-height: global.$line-height-label;
+  background-color: var(--Primary-100, #E8F7F6);
+}
+
+.p-plan-card__time {
+  display: flex;
+  align-items: center;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+}
+
+.p-plan-card__time-label {}
+
+.p-plan-card__time-value {}
+
+.p-plan-card__heading {}
+
+.p-plan-card__subtitle {
+}
+
+.p-plan-card__title {
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+}
+
+.p-plan-card__price {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.p-plan-card__price-label {
+  padding-block: 8px;
+  padding-inline: 16px;
+  color: global.$color-white;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+  line-height: global.$line-height-label;
+  background-color: global.$color-primary-500;
+}
+
+.p-plan-card__value {
+  display: flex;
+  gap: 4px;
+  align-items: end;
+  padding-bottom: 8px;
+}
+
+.p-plan-card__amount {
+  font-size: global.rem(48);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    font-size: global.rem(42);
+  }
+}
+
+.p-plan-card__unit {
+  padding-bottom: global.rem(16);
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+}
+
+.p-plan-card__image {
+  max-width: 320px;
+
+  @include global.down(tb) {
+    width: 100%;
+    max-width: none;
+  }
+
+  img {
+    border-radius: 3px;
+  }
+}
+
+.p-plan-card__details {
+  display: grid;
+  gap: calc(24px - 2px);
+}
+
+.p-plan-card__description {}
+
+.p-plan-card__target {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-radius: 4px;
+  border: 2px solid global.$color-accent-500;
+
+  @include global.down(tb) {
+    flex-direction: column;
+  }
+}
+
+.p-plan-card__target-title {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-inline: 12px;
+  color: global.$color-white;
+  font-weight: global.$font-weight-bold;
+  background-color: global.$color-accent-500;
+
+  @include global.down(tb) {
+    justify-content: center;
+    min-height: 32px;
+  }
+}
+
+.p-plan-card__target-text {
+  padding-block: 4px;
+  padding-inline: 16px;
+  max-width: 432px;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    max-width: none;
+  }
+}

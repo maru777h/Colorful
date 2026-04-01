@@ -1,0 +1,175 @@
+@use "../global" as global;
+
+.p-top-flow {
+  background: global.$color-primary-50;
+  position: relative;
+  overflow: visible;
+}
+
+// Line-bgの位置調整
+.p-top-flow {
+  .l-scroll-bg {
+    &--left {
+      //768~1440
+      top: clamp(-98px, 154.9px - 17.56vw, 20px);
+
+      //1441~1920
+      @media screen and (min-width: 1441px) {
+        top: clamp(100px, 280px - 21.875vw, -98px);
+      }
+
+      //396~767
+      @include global.down("sp") {
+        top: clamp(-30px, -9.434vw + 42.358px, 5px);
+      }
+
+      //~395
+      @media screen and (max-width: 395px) {
+        top: clamp(-145px, 150px - 38.46vw, 1px);
+      }
+    }
+  }
+}
+
+.p-top-flow {
+  .c-section-title {
+    position: relative;
+    background: global.$color-primary-50;
+    z-index: global.$z-index-header; //20
+  }
+}
+
+.p-top-flow__inner {
+  width: min(100% - 48px, 709px);
+  margin-inline: auto;
+}
+
+.p-top-flow__contents {
+  position: relative;
+  background: global.$color-primary-50;
+  z-index: global.$z-index-header; //20
+  @include global.down("sp") {
+    z-index: 0;
+  }
+}
+
+.p-top-flow__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 64px;
+
+  @include global.down("sp") {
+    gap: 42px;
+  }
+}
+
+.p-top-flow__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-self: center;
+  gap: 26px; //24-26
+  padding-block: 4px;
+
+  &:nth-child(1),
+  &:nth-child(2) {
+    &::before {
+      position: absolute;
+      content: "";
+      display: block;
+      background: global.$color-primary-500;
+      width: 2px;
+      left: 24px;
+
+      //アニメーション------------
+      transform: scaleY(0);
+      transform-origin: top; //起点を上に
+      transition: transform 1s linear; //1sで伸びる
+    }
+
+    &:nth-child(2) {
+      &::before {
+        transition-delay: 1s;
+      }
+    }
+
+    &.is-active::before {
+      transform: scaleY(1);
+    }
+    //-------------------------------
+  }
+  &:nth-child(1) {
+    &::before {
+      top: 87px;
+      height: 71px;
+
+      @include global.down("sp") {
+        height: 78px;
+      }
+
+      @media screen and (min-width: 421px) and (max-width: 767px) {
+        height: 55px;
+      }
+
+      @media screen and (max-width: 420px) {
+        height: 78px;
+      }
+    }
+  }
+  &:nth-child(2) {
+    &::before {
+      top: 87px;
+      height: 84px;
+
+      // @include global.down("sp") {
+      //   height: 78px;
+      // }
+      @media screen and (min-width: 474px) and (max-width: 767px) {
+        height: 55px;
+      }
+
+      @media screen and (max-width: 473px) {
+        height: 78px;
+      }
+    }
+  }
+}
+
+.p-top-flow__image {
+  position: relative;
+  width: 48px;
+  padding-block: 8px;
+}
+
+.p-top-flow__body {
+  align-self: center;
+}
+
+.p-top-flow__title {
+  color: global.$color-gray-900;
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down("sp") {
+    font-size: global.rem(18);
+  }
+}
+
+.p-top-flow__text {
+  font-size: global.rem(16);
+}
+
+.p-top-flow__button-wrap {
+  text-align: center;
+  margin-top: 64px;
+  @include global.down("sp") {
+    margin-top: 42px;
+  }
+}
+
+.p-top-flow__button {
+  @include global.down("sp") {
+    padding: 10px 24px;
+    line-height: 1.429;
+  }
+}

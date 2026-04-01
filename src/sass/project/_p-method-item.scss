@@ -1,0 +1,41 @@
+@use "../global" as global;
+
+.p-method-item {
+  display: grid;
+  gap: 16px;
+}
+
+.p-method-item__heading {
+  padding-block: 4px;
+  padding-inline: 24px;
+  color: global.$color-white;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+  border-radius: 4px;
+  background-color: global.$color-primary-500;
+
+  @include global.down(sp) {
+    padding-inline: 16px;
+  }
+}
+
+.p-method-item__description {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  padding-inline: 24px;
+
+  + .p-method-item__description {
+    margin-top: 8px;
+  }
+
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    margin-top: global.rem(10);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: global.$color-primary-500;
+  }
+}

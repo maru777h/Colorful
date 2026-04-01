@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- title/description -->
+  <title>元Webエンジニアが鍼灸師に転身した理由 - デスクワークと本気で向き合うために - | Acu-Reboot</title>
+  <meta name="description" content="Acu-Rebootの、サービスについてご案内します。" />
+  <!-- favicon/webclipicon -->
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+</head>
+
+<body>
+
+  <header class="p-header">
+    <div class="p-header__inner">
+      <div class="p-header__content">
+        <h1 class="p-header__logo">
+          <a href="./index.html" class="">
+            <img src="../../assets/img/logo_header.png" alt="アキュリブート Acu-Reboot">
+          </a>
+        </h1>
+        <div id="js-drawer" class="p-header__drawer">
+          <div class="p-header__drawer-inner">
+            <nav class="p-header-nav">
+              <ul class="p-header-nav__list">
+                <li class="p-header-nav__item">
+                  <a href="./index.html" class="p-header-nav__link">TOP</a>
+                </li>
+                <li class="p-header-nav__item">
+                  <a href="./page-about.html" class="p-header-nav__link">鍼灸とは</a>
+                </li>
+                <li class="p-header-nav__item">
+                  <a href="./page-flow.html" class="p-header-nav__link">ご利用の流れ</a>
+                </li>
+                <li class="p-header-nav__item">
+                  <a href="./page-price.html" class="p-header-nav__link">サービス料金</a>
+                </li>
+                <li class="p-header-nav__item has-children">
+                  <button class="p-header-nav__button js-dropdown">お知らせ</button>
+                  <ul class="p-header-nav__sub-list js-dropdown-sub-list">
+                    <li class="p-header-nav__sub-item">
+                      <a href="./news.html" class="p-header-nav__sub-link">お知らせ</a>
+                    </li>
+                    <li class="p-header-nav__sub-item">
+                      <a href="./blog.html" class="p-header-nav__sub-link">スタッフブログ</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="p-drawer-nav__item has-children">
+                  <button class="p-drawer-nav__button js-accordion">お知らせ</button>
+                  <ul class="p-drawer-nav__sub-list js-accordion-sub-list">
+                    <li class="p-drawer-nav__sub-item">
+                      <a href="./news.html" class="p-drawer-nav__sub-link">お知らせ</a>
+                    </li>
+                    <li class="p-drawer-nav__sub-item">
+                      <a href="./blog.html" class="p-drawer-nav__sub-link">スタッフブログ</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+            <div class="p-header__buttons">
+              <a href="#contact" class="c-button c-button--secondary">お問い合わせ</a>
+              <a href="" class="c-button c-button--primary">オンライン予約</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- p-header__content -->
+
+      <!-- バーガーボタン -->
+      <button id="js-header-toggle" class="c-header-toggle p-header__toggle">
+        <span class="c-header-toggle__open"></span>
+        <span class="c-header-toggle__open"></span>
+        <span class="c-header-toggle__open"></span>
+
+        <span class="c-header-toggle__close"></span>
+        <span class="c-header-toggle__close"></span>
+      </button>
+    </div>
+    <!-- p-header__inner -->
+    <div id="js-header-overlay" class="p-header__overlay"></div>
+  </header>
+
+<main>
+  <div class="p-single">
+    <article class="p-entry">
+      <div class="p-entry__header l-container">
+        <!-- breadcrumb -->
+        <div class="c-breadcrumb">
+          <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage"
+              title="Acu-Reboot_Localへ移動する" href="http://acu-rebootlocal.local" class="home"><span
+                property="name">TOP</span></a>
+            <meta property="position" content="1">
+          </span><span class="c-breadcrumb__arrow"></span>
+
+
+
+          <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="スタッフブログへ移動する"
+              href="http://acu-rebootlocal.local/blog/" class="post-root post post-post"><span
+                property="name">スタッフブログ</span></a>
+            <meta property="position" content="2">
+          </span><span class="c-breadcrumb__arrow"></span>
+
+
+
+          <span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage"
+              title="Go to the 院長コラム カテゴリー archives." href="http://acu-rebootlocal.local/category/directors-column/"
+              class="taxonomy category"><span property="name">院長コラム</span></a>
+            <meta property="position" content="3">
+          </span><span class="c-breadcrumb__arrow"></span>
+
+
+
+          <span property="itemListElement" typeof="ListItem"><span property="name"
+              class="post post-post current-item">元Webエンジニアが鍼灸師に転身した理由 – デスクワークと本気で向き合うために –</span>
+            <meta property="url"
+              content="http://acu-rebootlocal.local/%e5%85%83web%e3%82%a8%e3%83%b3%e3%82%b8%e3%83%8b%e3%82%a2%e3%81%8c%e9%8d%bc%e7%81%b8%e5%b8%ab%e3%81%ab%e8%bb%a2%e8%ba%ab%e3%81%97%e3%81%9f%e7%90%86%e7%94%b1-%e3%83%87%e3%82%b9%e3%82%af%e3%83%af/">
+            <meta property="position" content="4">
+          </span>
+        </div><!-- /breadcrumb -->
+        <div class="p-entry__header-content">
+          <div class="p-entry__header-body">
+            <h1 class="p-entry__title">元Webエンジニアが鍼灸師に転身した理由 – デスクワークと本気で向き合うために –</h1>
+            <div class="p-entry__meta">
+              <time datetime="2025-12-03T11:06:00+00:00" class="p-entry__published">2025.12.03</time>
+              <div class="p-entry__category"><a href="http://acu-rebootlocal.local/category/directors-column/">院長コラム</a>
+              </div><!-- /entry-item-tag -->
+            </div>
+          </div>
+          <div class="p-entry__thumbnail">
+            <img width="1064" height="598" src="http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01.jpg"
+              class="attachment-post-thumbnail size-post-thumbnail wp-post-image" alt="" decoding="async"
+              fetchpriority="high"
+              srcset="http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01.jpg 1064w, http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-300x169.jpg 300w, http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-1024x576.jpg 1024w, http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-768x432.jpg 768w"
+              sizes="(max-width: 1064px) 100vw, 1064px">
+          </div>
+          <!-- p-entry__thumbnail -->
+        </div>
+      </div>
+      <!-- p-entry__header -->
+      <div class="p-entry-content">
+        <div class="l-container l-container--single">
+          <div class="p-entry-content__inner">
+
+            <p>
+              「画面の向こう側のバグは直せても、自分の体のバグ（不調）は放置したまま。」<br><br>かつての私は、1日12時間以上ディスプレイに向き合うWebエンジニアでした。納期に追われ、深夜までコードを書く日々。そんな私が、なぜキーボードを置き、鍼（はり）を手に取る道を選んだのか。<br>そこには、現代のデスクワーカーが避けては通れない「健康」への切実な課題がありました。
+            </p>
+
+
+
+            <h2 class="wp-block-heading">1. 慢性的な不調は「仕様」ではなく「エラー」だった</h2>
+
+
+
+            <p>エンジニア時代、私は首の痛みや眼精疲労を「職業病だから仕方ない」と諦めていました。</p>
+
+
+
+            <h3 class="wp-block-heading">当時抱えていた主な症状</h3>
+
+
+
+            <ul class="wp-block-list">
+              <li>頸性めまいと慢性頭痛
+                <ul class="wp-block-list">
+                  <li>常に頭が重く、集中力が散漫になる。</li>
+                </ul>
+              </li>
+
+
+
+              <li>重度のドライアイ
+                <ul class="wp-block-list">
+                  <li>夕方になると画面の文字が霞んで見える。</li>
+                </ul>
+              </li>
+
+
+
+              <li>自律神経の乱れ
+                <ul class="wp-block-list">
+                  <li>深夜までの作業で交感神経が優位になり、眠りが浅い。</li>
+                </ul>
+              </li>
+            </ul>
+
+
+
+            <p>これらは単なる疲れではなく、体が出している重大なエラーログです。しかし、当時の私はマッサージや湿布で一時的に「再起動」するだけで、根本的な解決（リファクタリング）を行っていませんでした。</p>
+
+
+
+            <figure class="wp-block-image size-large"><img decoding="async" width="1024" height="576"
+                src="http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-1-1024x576.jpg" alt=""
+                class="wp-image-46"
+                srcset="http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-1-1024x576.jpg 1024w, http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-1-300x169.jpg 300w, http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-1-768x432.jpg 768w, http://acu-rebootlocal.local/wp-content/uploads/2026/02/img_entry01-1.jpg 1064w"
+                sizes="(max-width: 1024px) 100vw, 1024px"></figure>
+
+
+
+            <h2 class="wp-block-heading">2. 鍼灸との出会い：体への「低レイヤー」なアプローチ</h2>
+
+
+
+            <p>そんな私が鍼灸に出会い、驚いたのはその即効性と「論理的なアプローチ」でした。</p>
+
+
+
+            <h3 class="wp-block-heading">なぜ鍼灸はデスクワーカーに効くのか？</h3>
+
+
+
+            <p>鍼灸は、筋肉の深い層（深層筋）や神経系にダイレクトに介入します。これは、表面的なマッサージが「UIの修正」だとしたら、鍼灸は「OSやサーバー負荷の根本解決」に近い感覚です。</p>
+
+
+
+            <h3 class="wp-block-heading">鍼灸のメカニズム（エンジニア的視点）</h3>
+
+
+
+            <ol class="wp-block-list">
+              <li>血流のリブート
+                <ul class="wp-block-list">
+                  <li>鍼による微細な刺激が、固まった筋肉の血流を強制的に再開させる。</li>
+                </ul>
+              </li>
+
+
+
+              <li>自律神経のパッチ適用
+                <ul class="wp-block-list">
+                  <li>乱れた交感神経・副交感神経のバランスを整える。</li>
+                </ul>
+              </li>
+
+
+
+              <li>痛みの信号を遮断
+                <ul class="wp-block-list">
+                  <li>脳への「痛み」の伝達経路に介入し、ノイズをカットする。</li>
+                </ul>
+              </li>
+            </ol>
+
+
+
+            <h2 class="wp-block-heading">3. 私が「出張鍼灸」という形態を選んだ理由</h2>
+
+
+
+            <p>エンジニアとして働いていたからこそ、治療院へ行くこと自体のハードルの高さも理解しています。</p>
+
+
+
+            <h3 class="wp-block-heading">既存の治療院の課題</h3>
+
+
+
+            <blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+              <p>「忙しくて予約の時間に間に合わない」<br>「治療した直後に、また満員電車で帰りたくない」<br>「リラックスしたいのに、移動でかえって疲れる」</p>
+            </blockquote>
+
+
+
+            <p>これらの課題を解決するため、私はお客様のデスク（自宅）まで伺うスタイルにこだわりました。</p>
+
+
+
+            <h4 class="wp-block-heading">出張スタイルの3つのメリット</h4>
+
+
+
+            <ul class="wp-block-list">
+              <li>移動時間ゼロ
+                <ul class="wp-block-list">
+                  <li>作業の中断を最小限に抑え、直前まで仕事が可能。</li>
+                </ul>
+              </li>
+
+
+
+              <li>施術直後の休息
+                <ul class="wp-block-list">
+                  <li>施術が終わった瞬間、そのまま自室でリラックスできる。</li>
+                </ul>
+              </li>
+
+
+
+              <li>環境改善のアドバイス
+                <ul class="wp-block-list">
+                  <li>実際に使っている椅子やモニターの高さを見て、姿勢のアドバイスができる。</li>
+                </ul>
+              </li>
+            </ul>
+
+
+
+            <h2 class="wp-block-heading">4. 提供するコースと料金</h2>
+
+
+
+            <p>現在、東京23区限定で以下のメニューを提供しています。</p>
+
+
+
+            <figure class="wp-block-table">
+              <table class="has-fixed-layout">
+                <thead>
+                  <tr>
+                    <th class="has-text-align-center" data-align="center">コース名</th>
+                    <th class="has-text-align-center" data-align="center">内容</th>
+                    <th class="has-text-align-center" data-align="center">料金（税込）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="has-text-align-center" data-align="center">初回体験コース</td>
+                    <td class="has-text-align-center" data-align="center">60分（ヒアリング込）</td>
+                    <td class="has-text-align-center" data-align="center">5,980円</td>
+                  </tr>
+                  <tr>
+                    <td class="has-text-align-center" data-align="center">スタンダード単発コース</td>
+                    <td class="has-text-align-center" data-align="center">75分</td>
+                    <td class="has-text-align-center" data-align="center">12,800円</td>
+                  </tr>
+                  <tr>
+                    <td class="has-text-align-center" data-align="center">集中ケア継続コース</td>
+                    <td class="has-text-align-center" data-align="center">90分×月4回</td>
+                    <td class="has-text-align-center" data-align="center">44,000円</td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+
+
+
+            <h2 class="wp-block-heading">まとめ：あなたの体の「保守運用」を任せてください</h2>
+
+
+
+            <p>
+              コードの品質にこだわるように、ご自身の体のコンディションにもこだわってほしい。それが、長期的に高いパフォーマンスを発揮するための唯一の戦略です。<br>元エンジニアだからこそ、あなたの「つらさ」が論理的に理解できます。
+            </p>
+
+
+
+            <p><strong>「最近、集中力が続かない」<br>「首が回らないほど痛い」</strong></p>
+
+
+
+            <p>そんなエラーが出始めたら、ぜひ一度ご相談ください。あなたの体を、最高に快適な「開発環境」へと整えるお手伝いをいたします。</p>
+
+
+
+            <p><a href="http://acu-rebootlocal.local/price/" data-type="page"
+                data-id="8">出張鍼灸サービスAcu-Reboot　サービス料金ページはこちら</a></p>
+          </div>
+        </div>
+      </div>
+      <!-- p-entry-content -->
+      <!-- ページネーションが入ります -->
+    </article>
+  </div>
+</main>
+
+  <!-- フッターが入ります -->
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger-->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <!-- JS -->
+  <script type="module" src="../../assets/js/script.js"></script>
+</body>
+
+</html>

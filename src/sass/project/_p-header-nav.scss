@@ -1,0 +1,230 @@
+@use "../global" as global;
+
+.p-header-nav {
+  min-height: 48px;
+  margin-left: 72px;
+  // margin-left: clamp(
+  //    0px,
+  //    calc((100vw - 1024px) * (16px / (global.$width-frame-pc - 1024px))),
+  //    16px
+  //  );
+  // padding-inline: min(calc(16px / global.$width-frame-pc * 100vw), 16px);
+
+  @include global.down(tb) {
+    margin-top: calc(24px + 4px);
+    margin-inline: auto;
+    padding-inline: 24px;
+    width: fit-content;
+    min-width: 162px;
+    min-height: auto;
+  }
+}
+
+.p-header-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  // gap: min(calc(16px / global.$width-frame-pc * 100vw), 16px);
+  min-height: inherit;
+  overflow: visible; // 👈 追加
+
+  @include global.down(tb) {
+    display: block;
+  }
+}
+
+.p-header-nav__item {
+  overflow: visible; // 👈 追加
+
+  @include global.down(tb) {
+    + .p-header-nav__item {
+      margin-top: 4px;
+    }
+  }
+}
+
+.p-header-nav__item.has-children {
+  position: relative;
+
+  @include global.down(tb) {
+    display: none;
+  }
+
+  &:hover {
+    .p-header-nav__sub-list {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+.p-header-nav__link {
+  position: relative;
+  display: inline-block;
+  padding-block: 4px;
+  // padding-inline: calc(8px / global.$width-frame-pc * 100vw);
+  padding-inline: 8px;
+  color: global.$color-gray-900;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+  line-height: global.$line-height-button;
+  border-bottom: 1px solid transparent;
+
+  white-space: nowrap;
+
+  @include global.down(tb) {
+    // display: block;
+    padding-inline: 8px;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    // bottom: -20px;
+    top: 100%; // 👈 要素の真下から開始する書き方に変更
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%) scale(1);
+    width: 24px; // 画像サイズに合わせて調整
+    height: 24px; // 画像サイズに合わせて調整
+    background-image: url("../img/header-arrow.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: 0.3s;
+    // content: "";
+    // position: absolute;
+    // bottom: 0;
+    // left: 50%;
+    // transform: translateX(-50%) scale(0);
+    // width: calc(100% - 8px * 2);
+    // height: 1px;
+    // background-color: global.$color-primary-500;
+    // transition: 0.3s;
+  }
+
+  &:hover {
+    &::after {
+      transform: translateX(-50%) scale(1);
+    }
+  }
+
+  &.is-current {
+    color: global.$color-primary-500;
+
+    &::after {
+      transform: translateX(-50%) scale(1);
+    }
+  }
+}
+
+.p-header-nav__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(8px / global.$width-frame-pc * 100vw);
+  padding-block: 4px;
+  padding-inline: calc(8px / global.$width-frame-pc * 100vw);
+  color: global.$color-gray-900;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+  line-height: global.$line-height-button;
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
+  // cursor: pointer;
+
+  @include global.down(tb) {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200%;
+
+    @include global.down(tb) {
+      display: none;
+    }
+  }
+
+  &::after {
+    content: "";
+    width: 8px;
+    height: 4px;
+    background-image: url(../img/icon_header-arrow.png);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+  }
+}
+
+.p-header-nav__sub-list {
+  position: absolute;
+  bottom: -10px;
+  left: calc(50% - 8px);
+  transform: translateY(100%) translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-block: 24px;
+  padding-inline: 32px;
+  width: fit-content;
+  border-radius: 4px;
+  background: global.$color-primary-100;
+  visibility: hidden;
+  opacity: 0;
+  transition: 0.5s;
+
+  &.is-focused {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.p-header-nav__sub-item {
+  width: fit-content;
+}
+
+.p-header-nav__sub-link {
+  position: relative;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline: 8px;
+  color: global.$color-gray-900;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-medium;
+  line-height: global.$line-height-button;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: calc(100% - 8px * 2);
+    height: 1px;
+    background-color: global.$color-primary-500;
+    transition: 0.3s;
+  }
+
+  &:hover {
+    &::after {
+      transform: translateX(-50%) scale(1);
+    }
+  }
+
+  &.is-current {
+    color: global.$color-primary-500;
+
+    &::after {
+      transform: translateX(-50%) scale(1);
+    }
+  }
+}

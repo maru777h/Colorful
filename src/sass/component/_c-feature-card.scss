@@ -1,0 +1,68 @@
+@use "../global" as global;
+
+.c-features-card {
+  max-width: 364px;
+  padding: var(--Spacing-Base-32, 32px);
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  @include global.down("tb") {
+    max-width: 600px;
+  }
+
+  @include global.down("sp") {
+    padding: var(--Spacing-Base-32, 32px) var(--Spacing-Base-24, 24px);
+  }
+}
+
+.c-features-card__inner {
+}
+
+.c-features-card__item {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.c-features-card__header {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.c-features-card__number {
+  display: block;
+  color: global.$color-primary-300;
+  font-size: global.rem(64);
+  font-weight: global.$font-weight-bold;
+  text-align: center;
+  line-height: 0.7; //1.7 -> 1 要調整
+}
+
+.c-feature-card__title {
+  display: block;
+  color: global.$color-gray-900;
+  font-size: global.rem(20);
+  font-weight: global.$font-weight-bold;
+  text-align: center;
+
+  @include global.down("sp") {
+    font-size: global.rem(18);
+  }
+}
+
+.c-feature-card__image {
+  margin-inline: auto;
+  overflow: hidden;
+  img {
+    aspect-ratio: 300/169;
+    object-fit: cover;
+  }
+}
+
+.c-feature-card__text {
+  font-size: global.rem(16);
+}

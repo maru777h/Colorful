@@ -1,0 +1,101 @@
+@use "../global" as global;
+
+.c-staff-card {
+  max-width: 364px;
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+}
+
+.c-staff-card__item {
+  padding: var(--Spacing-Base-32, 32px);
+
+  @include global.down("sp") {
+    padding: var(--Spacing-Base-32, 32px) var(--Spacing-Base-24, 24px);
+  }
+}
+
+.c-staff-card__image {
+  max-width: 200px;
+  margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+
+  img {
+    aspect-ratio: 200/200;
+    object-fit: cover;
+  }
+}
+
+.c-staff-card__contents {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.c-staff-card__name {
+  color: global.$color-gray-900;
+  font-size: global.rem(20);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down("sp") {
+    font-size: global.rem(18);
+  }
+}
+
+.c-staff-card__skill {
+  color: global.$color-gray-900;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+  line-height: 1.723;
+
+  @include global.down("sp") {
+    font-size: global.rem(16);
+  }
+}
+
+.c-staff-card__text {
+  font-size: global.rem(14);
+  line-height: 1.715;
+}
+
+// ------------------------------------
+//  ! --row
+// ------------------------------------
+.c-staff-card {
+  &--row {
+    max-width: 752px;
+    @include global.down("sp") {
+      max-width: 364px;
+    }
+
+    .c-staff-card__item {
+      display: grid;
+      grid-template-columns: 243px 1fr;
+      gap: 48px;
+
+      @include global.down("sp") {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .c-staff-card__contents {
+      padding-top: 4px;
+      margin-top: 0;
+
+      @include global.down("sp") {
+        padding-block: 0;
+      }
+    }
+
+    .c-staff-card__image {
+      max-width: 243px;
+      img {
+        aspect-ratio: 243/243;
+        object-fit: cover;
+      }
+    }
+  }
+}

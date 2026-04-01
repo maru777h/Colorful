@@ -1,0 +1,243 @@
+@use "../global" as global;
+
+//////////////////////
+// footer-contact-form
+//////////////////////
+
+.p-footer-contact-form__top-text {
+}
+
+.p-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: 48px;
+  padding-inline: 48px;
+
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-white;
+
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  @include global.down(tb) {
+    border: 1px solid global.$color-gray-300;
+    padding-block: calc(40px - 1px);
+    padding-inline: calc(24px - 1px);
+  }
+  
+  .wpcf7-form-control-wrap {
+    display: block;
+    
+    .wpcf7-not-valid-tip {
+      color: #E84F4F;
+      font-size: global.rem(12);
+      font-weight: 700;
+    }
+  }
+
+  .wpcf7-form-control {
+    display: flex;
+  }
+
+  .wpcf7-spinner {
+    position: absolute;
+    bottom: 45px; // 調整可
+    right: 12px; // 調整可
+  }
+}
+
+.p-form__fields {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.p-form__privacy {
+  align-self: start;
+  // margin-top: -3px; // 調整用
+
+  a {
+    color: global.$color-primary-600;
+    font-size: global.rem(14);
+    font-weight: global.$font-weight-medium;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: inherit;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .wpcf7-list-item {
+    margin: 0;
+  }
+}
+
+.p-form-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+}
+
+.p-form-field--flex-start {
+  align-items: flex-start;
+}
+
+.p-form-field__head {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: center;
+  width: 280px;
+}
+
+.p-form-field--flex-start .p-form-field__head {
+}
+
+.p-form-field__tag {
+  display: inline-block;
+  padding: 4px 8px;
+  min-height: 28px;
+  font-size: global.rem(14);
+  color: global.$color-white;
+  text-align: center;
+  line-height: global.$line-height-label;
+  border-radius: 4px;
+  background: global.$color-accent-500;
+}
+
+.p-form-field__label {
+  color: global.$color-gray-900;
+  font-family: global.$font-family-base;
+  font-weight: global.$font-weight-regular;
+  line-height: global.$line-height-label;
+  font-size: 14px;
+}
+
+.p-form-field__item {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.p-form-text {
+  width: 100%;
+  padding-block: calc(8px + 1px) calc(8px - 3px); // テキストが上に寄ってしまうため調整
+  padding-inline: calc(16px - 1px);
+  font-size: global.rem(14);
+  line-height: global.$line-height-base;
+  border-radius: 4px;
+  border: 1px solid global.$color-gray-300;
+}
+
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+  font-size: global.rem(14);
+  color: global.$color-gray-300;
+  line-height: global.$line-height-base;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: solid 1px global.$color-gray-500;
+}
+
+.p-form-textarea {
+  display: block;
+  padding-block: calc(8px + 1px) calc(8px - 3px); // テキストが上に寄ってしまうため調整
+  padding-inline: calc(16px - 1px);
+  font-size: global.rem(14);
+  // background: global.$color-white;
+  font-weight: global.$font-weight-regular;
+  line-height: global.$line-height-base;
+
+  border-radius: 4px;
+  border: 1px solid global.$color-gray-300;
+
+  width: 100%;
+  height: 112px;
+
+  @include global.down(sp) {
+    height: 111px;
+  }
+
+  @include global.down(tb) {
+    height: 111px;
+  }
+}
+
+.p-form-checkbox {
+  position: absolute;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+
+  &:checked {
+    + .wpcf7-list-item-label {
+
+      &::before {
+        border-color: global.$color-primary-500;
+        background-color: global.$color-primary-500;
+      }
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  &:hover,
+  &:focus {
+    + .wpcf7-list-item-label {
+      &::before {
+        border-color: global.$color-primary-500;
+      }
+    }
+  }
+}
+
+.p-form-checkbox + .wpcf7-list-item-label {
+  position: relative;
+  display: block;
+  padding-left: calc(13px + 8px);
+  font-size: global.rem(14);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px; // 調整可
+    transform: translateY(-50%);
+  }
+
+  &::before {
+    width: 14px;
+    height: 14px;
+    border: 1px solid global.$color-gray-500;
+    transition: background-color 0.3s;
+  }
+
+  &::after {
+    width: 12px;
+    height: 12px;
+    left: 1px;
+    background: url(../img/icon_form-check.png) no-repeat center center / contain;
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+}
+
+.p-form-btn {
+  width: 100%;
+  border: none;
+
+  @include global.down(tb) {
+    width: 100%;
+  }
+}

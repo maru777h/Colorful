@@ -1,0 +1,68 @@
+@use "../global" as global;
+
+.c-header-toggle {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  width: 30px;
+  height: 30px;
+  background-color: transparent;
+  cursor: pointer;
+
+  &.is-checked {
+
+    .c-header-toggle__open {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .c-header-toggle__close {
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+  }
+}
+
+.c-header-toggle__open {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2px;
+  border-radius: 4px;
+  background-color: global.$color-primary-500;
+  transition: opacity 0.8s ease;
+
+  &:nth-child(1) {
+    top: 8px;
+  }
+  &:nth-child(2) {
+    top: 50%;
+    transform: translateY(-50%) translateX(-50%);
+  }
+  &:nth-child(3) {
+    bottom: 8px;
+  }
+}
+
+.c-header-toggle__close {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 2px;
+  border-radius: 4px;
+  background-color: global.$color-primary-500;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &:nth-child(4) {
+    top: 50%;
+    transform: translateY(-50%) translateX(-50%) rotate(28deg);
+  }
+
+  &:nth-child(5) {
+    top: 50%;
+    transform: translateY(-50%) translateX(-50%) rotate(-28deg);
+  }
+}

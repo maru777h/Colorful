@@ -1,0 +1,23 @@
+@use "../global" as global;
+
+.p-test {}
+
+.p-test_text {
+  color: orange;
+
+  @include global.down(tb) {
+    color: blue;
+  }
+
+  @include global.down(sp) {
+    color: pink;
+  }
+}
+
+.p-test_image {
+  width: 300px;
+
+  img {
+    width: 100%;
+  }
+}

@@ -1,0 +1,135 @@
+@use "../global" as global;
+
+.p-top-solution {
+  position: relative;
+  background: global.$color-primary-100;
+  padding-block: 63.75px 64.25px;
+  overflow: visible;
+
+  @include global.down("sp") {
+    padding-block: 31px 195px;
+  }
+
+  &::before {
+    position: absolute;
+    display: block;
+    content: "";
+    background: url(../img/top-solution-triangle@2x.png) no-repeat center center / contain;
+    display: block;
+    width: 144px;
+    height: 47.92px;
+    top: 0;
+    left: 50%;
+    translate: -50% 0;
+
+    @include global.down("sp") {
+      display: none;
+    }
+  }
+}
+
+// スクロール：Line-bgの位置調整
+.p-top-solution {
+  .l-scroll-bg {
+    z-index: global.$z-index-default;
+    //1441~1920
+    @media screen and (max-width: 395px) {
+      z-index: global.$z-index-footer;
+    }
+    &--right {
+      //768~1440
+      top: clamp(-90px, 402.1px - 34.17vw, 140px);
+      
+      //1441~1920
+      @media screen and (min-width: 1441px) {
+        top: clamp(-90px, 35.42vw - 600px, 80px);
+      }
+
+      //396~767
+      @include global.down("sp") {
+        top: clamp(300px, -24.259vw + 486.065px, 390px);
+      }
+      //~395
+      @media screen and (max-width: 395px) {
+        top: clamp(150px, 434.8px - 37.14vw, 290px);
+      }
+    }
+  }
+}
+
+.p-top-solution {
+  .c-section-title {
+    padding-inline: 0;
+  }
+}
+
+.p-top-solution__contents {
+  position: relative;
+  max-width: clamp(342px, 54.5vw, 570px);
+  padding: var(--Spacing-Section-64, 64px) var(--Spacing-Base-32, 32px);
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-background;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+  z-index: global.$z-index-default;
+
+  @include global.down("sp") {
+    padding: 32px 24px;
+    margin-inline: auto;
+    max-width: 342px;
+  }
+}
+
+.p-top-solution__title {
+  @include global.down("sp") {
+    padding-inline: 10px;
+    padding-block: 0;
+  }
+}
+.p-top-solution__text {
+  margin-top: 32px;
+  padding-inline: 19px;
+  span {
+    color: global.$color-primary-600;
+    font-size: var(--Strong-text-size, 20px);
+    font-weight: global.$font-weight-bold;
+
+    @include global.down("sp") {
+      font-size: var(--Strong-text-size, 16px);
+    }
+  }
+
+  @include global.down("sp") {
+    margin-top: 42px;
+    padding-inline: 0;
+  }
+}
+
+.p-top-solution__image {
+  display: block;
+  max-width: 994.611px;
+  height: auto;
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 403px);
+  z-index: global.$z-index-footer;
+
+  @include global.down("sp") {
+    width: clamp(320px, 100vw, 390px);
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  img {
+    aspect-ratio: 994.61/480.39;
+    object-fit: cover;
+    @include global.down("sp") {
+      aspect-ratio: 390/234;
+    }
+
+    //image透明
+    @media screen and (max-width: 389px) {
+      mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+    }
+  }
+}

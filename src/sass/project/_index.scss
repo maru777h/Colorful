@@ -1,0 +1,56 @@
+// テスト用
+@use "p-test";
+
+// 共通部分
+@use "p-header";
+@use "p-header-nav";
+@use "p-drawer-nav";
+
+// footer
+@use "p-footer-cta";
+@use "p-footer-contact";
+@use "p-footer-contact-form";
+@use "p-footer";
+
+// トップページ
+@use "p-top-fv";
+@use "p-top-about";
+@use "p-top-problems";
+@use "p-top-solution";
+@use "p-top-features";
+@use "p-top-staff";
+@use "p-top-flow";
+@use "p-top-price";
+@use "p-top-blog";
+
+// 下層①about
+@use "p-about-concept";
+@use "p-page-about-mechanism";
+@use "p-page-about-method";
+@use "p-method-item";
+@use "p-method-detail-list";
+
+// 下層②flow
+@use "p-page-flow-guide";
+@use "p-page-flow-step";
+@use "p-faq";
+
+// 下層③price
+@use "p-page-price-notes";
+@use "p-page-price-plans";
+@use "p-plan-card";
+@use "p-page-price-options";
+
+// 下層④blog
+@use "p-page-blog";
+// 下層⑤news
+@use "p-archive-news";
+
+// 下層⑥single(blog/news共通)
+@use "p-single";
+@use "p-entry";
+@use "p-entry-content";
+@use "p-entry-pager";
+
+// 下層⑦フォーム送信完了
+@use "p-footer-contact-thanks";

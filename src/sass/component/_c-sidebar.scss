@@ -1,0 +1,74 @@
+@use "../global" as global;
+
+.c-sidebar {
+  position: sticky;
+  top: calc(72px + 24px);
+  width: clamp(250px, 23vw, 320px);
+  flex-shrink: 0;
+  padding: 32px 0 32px 24px;
+
+  @include global.down("tb") {
+    width: 100%;
+    padding: 0;
+    background: global.$color-white;
+  }
+}
+
+.c-sidebar__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  @include global.down("tb") {
+    max-width: 752px;
+    margin-inline: auto;
+    padding: 64px 24px 64px 24px;
+  }
+
+  @include global.down("sp") {
+    max-width: calc(600px + 24px * 2);
+    flex-direction: column;
+    gap: 42px;
+  }
+}
+
+.c-sidebar__item {
+  a {
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.c-sidebar__title {
+  color: global.$color-white;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+  border-radius: 4px 0 0 4px;
+  background: global.$color-primary-500;
+  padding: 12px 24px;
+}
+
+.c-sidebar__list {
+  margin-top: 24px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  a {
+    color: inherit;
+  }
+}
+
+.c-sidebar__link {
+  color: inherit;
+  line-break: strict;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

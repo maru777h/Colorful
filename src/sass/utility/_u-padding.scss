@@ -1,0 +1,24 @@
+@use "../global" as global;
+
+.u-ptb-l {
+  padding-block: 120px;
+
+  @include global.down("sp") {
+    padding-block: 64px;
+  }
+}
+
+.u-ptb-pagination {
+  margin-top: 64px;
+  @include global.down("tb") {
+    margin-top: 42px;
+    margin-bottom: 64px;
+  }
+}
+
+.u-mtb {
+  margin-top: 64px;
+  @include global.down("sp") {
+    margin-top: 42px;
+  }
+}

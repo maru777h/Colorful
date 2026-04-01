@@ -1,0 +1,73 @@
+@use "../global" as global;
+
+.c-page-header {
+  padding-block: 64px;
+
+  @include global.down(tb) {
+    padding-block: 42px;
+  }
+}
+
+.c-page-header__content {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 64px; // 調整可
+
+  @include global.down(tb) {
+    flex-direction: column;
+    align-items: start;
+    gap: 24px;
+  }
+}
+
+.c-page-header__block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: fit-content;
+
+  @include global.down(tb) {
+    max-width: 100%;
+  }
+}
+
+.c-page-header__title {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.c-page-header__title-en {
+  display: inline-block;
+  color: global.$color-primary-300;
+  font-size: global.rem(100);
+  font-weight: global.$font-weight-bold;
+  line-height: 1.0;
+  text-transform: uppercase;
+
+  @include global.down(tb) {
+    font-size: global.rem(80);
+    overflow-wrap: break-word;
+  }
+}
+
+.c-page-header__title-ja {
+  display: inline-block;
+  color: global.$color-gray-900;
+  font-size: global.rem(42);
+  font-weight: global.$font-weight-bold;
+  line-height: global.$line-height-heading;
+
+  @include global.down(tb) {
+    font-size: global.rem(32);
+  }
+}
+
+.c-page-header__description {
+  max-width: calc(752px / global.$width-content-pc * 100%);
+
+  @include global.down(tb) {
+    max-width: none;
+  }
+}

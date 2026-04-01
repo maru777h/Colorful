@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>コンポーネント</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="">
+      <!-- セクションタイトル -->
+      <h2 class="c-section-title">
+        <span class="c-section-title__en">section-title</span>
+        <span class="c-section-title__ja">セクションタイトル</span>
+      </h2>
+    </div>
+
+    <hr>
+
+    <!-- ボタン -->
+    <div class="">
+      <p>ボタンのコンポーネントです。幅や高さは、project(p-)で上書きしてください。</p>
+      <a href="" class="c-button">共通ボタン（Modifierなし）</a>
+      <hr />
+      <a href="" class="c-button c-button--normal">透明なボタン（--normal）</a>
+      <hr />
+      <a href="" class="c-button c-button--primary">予約ボタン（--primary）</a>
+      <hr />
+      <a href="" class="c-button c-button--secondary">お問い合わせボタン（--secondary）</a>
+      <hr />
+    </div>
+
+    <hr />
+    <!-- カード:problems -->
+    <div class="c-problem-card">
+      <h3 class="c-problem-card__title">頭</h3>
+      <ul class="c-problem-card__list">
+        <li class="c-problem-card__item">ズキズキと続く緊張型の頭痛</li>
+        <li class="c-problem-card__item">頭全体が重く、思考が鈍る感覚</li>
+      </ul>
+    </div>
+
+    <hr />
+    <!-- カード:features -->
+    <div class="c-features-card">
+      <div class="c-features-card__inner">
+        <div class="c-features-card__item">
+          <h3 class="c-features-card__header">
+            <span class="c-features-card__number">01</span>
+            <span class="c-feature-card__title">移動時間ゼロの効率性</span>
+          </h3>
+          <div class="c-feature-card__image">
+            <img src="../../assets/img/featrure-card01@2x.jpg" alt="" width="300" height="169" />
+          </div>
+          <p class="c-feature-card__text">
+            道具はすべて持参、着替えも不要。<br />自宅でそのまま施術を受けられるため、
+            移動なく、仕事や育児の合間にも対応できます。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+    <!-- カード:blog -->
+    <article class="c-blog-card">
+      <a href="#">
+        <div class="c-blog-card__item">
+          <div class="c-blog-card__image">
+            <img src="../../assets/img/top-blog-card01@2x.jpg" alt="" width="300" height="169" />
+          </div>
+          <div class="c-blog-card__info">
+            <time datetime="2025-11-25" class="c-blog-card__date">2025.11.25</time>
+            <span class="c-blog-card__label">院長コラム</span>
+          </div>
+          <p class="c-blog-card__text">
+            元Webエンジニアが鍼灸師に転身した理由 - デスクワークと本気で向き合うために -
+          </p>
+        </div>
+      </a>
+    </article>
+
+    <hr>
+    <!-- カード:staff -->
+    <li class="c-staff-card">
+      <div class="c-staff-card__item">
+        <div class="c-staff-card__image">
+          <img src="../../assets/img/top-staff-card02@2x.png" alt="" />
+        </div>
+        <div class="c-staff-card__contents">
+          <h3 class="c-staff-card__name">スタッフ：佐藤 美咲</h3>
+          <p class="c-staff-card__skill">資格：鍼灸師（元お笑い芸人）</p>
+          <p class="c-staff-card__text">
+            緊張をほどく丁寧な施術と、安心感のある対応を大切にしています。<br />初めての方でも自然体で過ごせる安心空間づくりを大切に常に心がけています。
+          </p>
+        </div>
+      </div>
+    </li>
+
+    <hr />
+    <!-- カード:staff row-->
+    <li class="c-staff-card c-staff-card--row">
+      <div class="c-staff-card__item">
+        <div class="c-staff-card__image">
+          <img src="../../assets/img/top-staff-card01@2x.png" alt="" />
+        </div>
+        <div class="c-staff-card__contents">
+          <h3 class="c-staff-card__name">院長：飯田 結（いいだ ゆい）</h3>
+          <p class="c-staff-card__skill">資格：鍼灸師、あん摩マッサージ指圧師</p>
+          <p class="c-staff-card__text">
+            Webエンジニアとして10年以上勤務後、自身の不調をきっかけに鍼灸の道へ。<br />
+            IT特有のデスクワーク環境を理解し、筋緊張や自律神経の乱れに合わせた専門的な施術を行っています。<br />
+            忙しいプロフェッショナルが最高のパフォーマンスを発揮できるよう、効率的で本質的なケアを大切にしています。
+          </p>
+        </div>
+      </div>
+    </li>
+
+    <hr>
+
+    <!-- 背景：下層ページヘッダー -->
+    <div class="c-background--page-top"></div>
+
+    <!-- 背景：下層ページセクション（右肩上がり） -->
+    <div class="c-background--page-section"></div>
+
+    <!-- 背景：ドット -->
+    <div class="c-background--dot"></div>
+
+    <!-- 背景：背景色 -->
+    <div class="c-background--primary-50"></div>
+  </body>
+</html>

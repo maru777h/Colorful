@@ -1,0 +1,64 @@
+@use "../global" as global;
+
+.p-top-blog {
+}
+
+.p-top-blog__inner {
+  width: min(100% - 48px, 1140px);
+  margin-inline: auto;
+}
+
+.p-top-blog__contents {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+
+  @include global.down("tb") {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 364px;
+
+    overflow-x: auto;
+    margin-inline: -24px;
+
+    //スクロールバー消去
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+
+    &::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+    //box-shadowがoverflowで消えてしまうため追加
+    padding-block: 10px;
+    margin-top: 28px;
+  }
+  @include global.down("sp") {
+    grid-auto-columns: 280px;
+  }
+}
+
+.p-top-blog__card {
+  @include global.down("tb") {
+    padding: min(2vw, 32px);
+  }
+  @include global.down("sp") {
+    padding: 24px 24px 22.31px 24px;
+  }
+}
+
+.p-top-blog__button-wrap {
+  text-align: center;
+  margin-top: 64px;
+
+  @include global.down("sp") {
+    //box-shadowがoverflowで消えてしまうため -10px
+    margin-top: calc(42px - 10px);
+  }
+}
+
+.p-top-blog__button {
+  @include global.down("sp") {
+    padding: 11px 24px;
+  }
+}

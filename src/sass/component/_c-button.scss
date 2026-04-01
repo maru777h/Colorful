@@ -1,0 +1,211 @@
+@use "../global" as global;
+
+//////////////////////////
+// ボタン：◎と矢印
+//////////////////////////
+
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 8px;
+  padding-inline: 24px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: auto;
+  color: global.$color-white;
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+  line-height: global.$line-height-button;
+  border-radius: 4px;
+  background-color: global.$color-primary-500;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  position: relative;
+  transition:
+    background-color 0.3s,
+    opacity 0.3s;
+
+  &:hover {
+    background-color: global.$color-primary-600;
+    opacity: 0.8;
+  }
+}
+
+.c-button--normal {
+  padding-block: calc(8px - 1px);
+  padding-inline: calc(24px - 1px);
+  color: global.$color-primary-600;
+  border: 1px solid currentColor;
+  background-color: transparent;
+
+  &:hover {
+    background-color: global.$color-primary-100;
+  }
+}
+
+.c-button--green {
+  background-color: global.$color-accent-green;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  &:hover {
+    background-color: global.$color-accent-600;
+  }
+}
+
+.c-button--yellow {
+  background-color: global.$color-accent-yellow;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  &:hover {
+    background-color: global.$color-primary-600;
+  }
+}
+
+.c-button--pink {
+  background-color: global.$color-main;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  color: global.$color-base;
+
+  &:hover {
+    background-color: global.$color-primary-600;
+  }
+}
+
+.c-button--white {
+  background-color: global.$color-base;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  color: global.$color-main;
+  border: 2px solid global.$color-main;
+  &:hover {
+    background-color: global.$color-primary-600;
+  }
+}
+
+//からふるでは使わない
+.c-button--primary {
+  background-color: global.$color-accent-500;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  &:hover {
+    background-color: global.$color-accent-600;
+  }
+}
+//からふるでは使わない
+.c-button--secondary {
+  background-color: global.$color-primary-500;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+  &:hover {
+    background-color: global.$color-primary-600;
+  }
+}
+
+//////////////////////////
+// ◎
+//////////////////////////
+.c-button--circle {
+  /* 外側の丸 */
+  &::before {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid global.$color-main;
+    background: global.$color-base;
+  }
+
+  /* 内側の丸 */
+  &::after {
+    content: "";
+    position: absolute;
+    right: 16px; /* right + (外径 - 内径) / 2 = 10 + (20 - 8) / 2 = 16 */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid global.$color-main;
+    background: global.$color-main;
+  }
+}
+
+//////////////////////////
+// 矢印
+//////////////////////////
+/* 外側の丸 */
+.c-button--arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  background: global.$color-base;
+
+  /* 横棒（ー） */
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 2px;
+    background: #fff;
+  }
+
+  /* （＞） */
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid #fff;
+    border-right: 2px solid #fff;
+    transform: translate(-60%, -50%) rotate(45deg);
+  }
+}
+
+.c-button--arrow-green {
+  /* 横棒（ー） */
+  &::before {
+    background: global.$color-accent-green;
+  }
+
+  /* （＞） */
+  &::after {
+    border-top: 2px solid global.$color-accent-green;
+    border-right: 2px solid global.$color-accent-green;
+  }
+}
+
+.c-button--arrow-yellow {
+  /* 横棒（ー） */
+  &::before {
+    background: global.$color-accent-yellow;
+  }
+
+  /* （＞） */
+  &::after {
+    border-top: 2px solid global.$color-accent-yellow;
+    border-right: 2px solid global.$color-accent-yellow;
+  }
+}
+
+.c-button--arrow-pink {
+  /* 横棒（ー） */
+  &::before {
+    background: global.$color-accent-pink;
+  }
+
+  /* （＞） */
+  &::after {
+    border-top: 2px solid global.$color-accent-pink;
+    border-right: 2px solid global.$color-accent-pink;
+  }
+}

@@ -1,0 +1,159 @@
+@use "../global" as global;
+.p-top-price {
+  position: relative;
+  background: global.$color-primary-100;
+}
+
+.p-top-price__inner {
+  width: min(100% - 48px, 1140px);
+  margin-inline: auto;
+}
+
+// スクロール：Line-bgの位置調整
+.p-top-price {
+  .l-scroll-bg {
+    &--right {
+      //768~1440
+      top: clamp(150px, 36.058vw - 249.231px, 270px);
+
+      //1441~1920
+      @media screen and (min-width: 1441px) {
+        top: clamp(330px, 280px - 21.875vw, 150px);
+      }
+
+      @include global.down("sp") {
+        top: 180px;
+      }
+    }
+  }
+}
+
+.p-top-price {
+  .c-section-title {
+    padding-inline: 0;
+  }
+}
+
+.p-top-price__contents {
+  position: relative;
+  z-index: global.$z-index-default;
+}
+
+.p-top-price__list {
+  display: grid;
+  gap: 32px 24px;
+  grid-template-columns: 1fr 1fr;
+
+  @include global.down("tb") {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 27px; //24-27
+  }
+}
+
+.p-top-price__item {
+  max-width: 558px;
+  padding: 48px min(4vw, 48px);
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include global.down("tb") {
+    max-width: 600px;
+  }
+
+  @include global.down("sp") {
+    padding: var(--Spacing-Base-32, 32px) var(--Spacing-Base-24, 24px);
+  }
+}
+
+.p-top-price__title {
+  span {
+    display: block;
+  }
+}
+
+.p-top-price__title-sub {
+  color: global.$color-gray-900;
+}
+
+.p-top-price__title-main {
+  color: global.$color-gray-900;
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+}
+
+.p-top-price__image {
+  overflow: hidden;
+  border-radius: 4px;
+
+  img {
+    aspect-ratio: 462/260;
+    object-fit: cover;
+
+    @include global.down("sp") {
+      aspect-ratio: 294/165;
+    }
+  }
+}
+
+.p-top-price__info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  @include global.down("sp") {
+    gap: 12px;
+  }
+}
+
+.p-top-price__label {
+  color: global.$color-primary-600;
+  background: global.$color-primary-100;
+  padding: var(--Spacing-Base-8, 8px) var(--Spacing-Base-16, 16px);
+  font-size: global.rem(14);
+  font-weight: global.$font-weight-bold;
+  line-height: 1.4; /* 19.6px */
+}
+
+.p-top-price__time {
+  color: global.$color-gray-900;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down("sp") {
+    font-size: global.rem(16);
+  }
+}
+
+.p-top-price__text {
+  font-size: global.rem(16);
+}
+
+.p-top-price__button-wrap {
+  text-align: center;
+  margin-top: 64px;
+  @include global.down("sp") {
+    margin-top: 42px;
+  }
+}
+
+.p-top-price__button {
+  @include global.down("sp") {
+    padding: 11px 24px;
+  }
+}
+
+// ------------------------------------
+//  ! item-large
+// ------------------------------------
+.p-top-price__item--large {
+  grid-row: span 2;
+  padding: 73px min(4vw, 48px);
+  @include global.down("sp") {
+    padding: var(--Spacing-Base-32, 32px) var(--Spacing-Base-24, 24px);
+  }
+}

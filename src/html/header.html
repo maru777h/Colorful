@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ヘッダーHTML</title>
+
+  <!-- Googleフォントの読み込み -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- 自作CSSの読み込み -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+
+<body>
+  <header class="p-header">
+    <div class="p-header__inner">
+      <div class="p-header__content">
+        <h1 class="p-header__logo">
+          <a href="./index.html" class="">
+            <img src="../../assets/img/logo_header.png" alt="アキュリブート Acu-Reboot">
+          </a>
+        </h1>
+        <div id="js-drawer" class="p-header__drawer">
+          <div class="p-header__drawer-inner">
+            <nav class="p-header-nav">
+              <ul class="p-header-nav__list">
+                <li class="p-header-nav__item">
+                  <a href="./index.html" class="p-header-nav__link">TOP</a>
+                </li>
+                <li class="p-header-nav__item">
+                  <a href="./page-about.html" class="p-header-nav__link">鍼灸とは</a>
+                </li>
+                <li class="p-header-nav__item">
+                  <a href="./page-flow.html" class="p-header-nav__link">ご利用の流れ</a>
+                </li>
+                <li class="p-header-nav__item">
+                  <a href="./page-price.html" class="p-header-nav__link">サービス料金</a>
+                </li>
+                <li class="p-header-nav__item has-children">
+                  <button class="p-header-nav__button js-dropdown">お知らせ</button>
+                  <ul class="p-header-nav__sub-list js-dropdown-sub-list">
+                    <li class="p-header-nav__sub-item">
+                      <a href="./news.html" class="p-header-nav__sub-link">お知らせ</a>
+                    </li>
+                    <li class="p-header-nav__sub-item">
+                      <a href="./blog.html" class="p-header-nav__sub-link">スタッフブログ</a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="p-drawer-nav__item has-children">
+                  <button class="p-drawer-nav__button js-accordion">お知らせ</button>
+                  <ul class="p-drawer-nav__sub-list js-accordion-sub-list">
+                    <li class="p-drawer-nav__sub-item">
+                      <a href="./news.html" class="p-drawer-nav__sub-link">お知らせ</a>
+                    </li>
+                    <li class="p-drawer-nav__sub-item">
+                      <a href="./blog.html" class="p-drawer-nav__sub-link">スタッフブログ</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+            <div class="p-header__buttons">
+              <a href="#contact" class="c-button c-button--secondary">お問い合わせ</a>
+              <a href="" class="c-button c-button--primary">オンライン予約</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- p-header__content -->
+
+      <!-- バーガーボタン -->
+      <button id="js-header-toggle" class="c-header-toggle p-header__toggle">
+        <span class="c-header-toggle__open"></span>
+        <span class="c-header-toggle__open"></span>
+        <span class="c-header-toggle__open"></span>
+
+        <span class="c-header-toggle__close"></span>
+        <span class="c-header-toggle__close"></span>
+      </button>
+    </div>
+    <!-- p-header__inner -->
+  <div id="js-header-overlay" class="p-header__overlay"></div>
+  </header>
+
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <!-- JS -->
+  <script type="module" src="../../assets/js/script.js"></script>
+
+</body>
+
+</html>

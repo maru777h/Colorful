@@ -1,0 +1,234 @@
+@use "../global" as global;
+
+// ------------------------------------
+//  ! 検索
+// ------------------------------------
+.p-page-blog__filter {
+  padding-block: 64px;
+  @include global.down("sp") {
+    padding-block: 42px;
+  }
+}
+
+.p-page-blog__filter-contents {
+  background: global.$color-primary-100;
+  padding: 32px 48px;
+  border-radius: 4px;
+  @include global.down("sp") {
+    padding: 24px;
+  }
+}
+
+.p-page-blog__title {
+  color: global.$color-primary-500;
+  font-size: global.rem(20);
+  font-weight: global.$font-weight-bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  pointer-events: none;
+
+  @include global.down("sp") {
+    pointer-events: auto;
+  }
+
+  &::before {
+    content: "";
+    background: url(../img/icon-search.svg) no-repeat center center / contain;
+    display: block;
+    width: 26.36px;
+    height: 25.905px;
+  }
+
+  //矢印
+  &::after {
+    pointer-events: none; // クリックを反応させない
+    cursor: default; // 指マークも出さない
+
+    @include global.down("sp") {
+      content: "";
+      width: 12px;
+      height: 6px;
+      background-image: url(../img/icon-fillter-arrow.svg);
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: contain;
+      transition: 0.5s;
+      margin-left: 1px;
+    }
+  }
+}
+
+.p-page-blog__accordion-wrap {
+  padding: 24px 24px 0px 24px;
+  @include global.down("tb") {
+    padding: 0;
+  }
+}
+
+.p-page-blog__form {
+  @include global.down("tb") {
+    margin-top: 16px;
+
+}
+}
+
+.p-page-blog__subtitle {
+  color: global.$color-gray-900;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+}
+
+.p-page-blog__search-box {
+  display: flex;
+  align-items: center;
+  max-width: 608px;
+  margin-top: 8px;
+}
+
+.p-page-blog__search {
+  flex-grow: 1;
+  padding: calc(8px - 1px) calc(16px - 1px);
+  display: block;
+  border-radius: 4px 0 0 4px;
+  border: 1px solid global.$color-primary-500;
+  height: 40px;
+  font-size: global.rem(14);
+
+  &::placeholder {
+    color: global.$color-gray-500;
+    font-size: global.rem(14);
+  }
+}
+
+.p-page-blog__submit {
+  display: block;
+  font-size: global.rem(14);
+  color: global.$color-white;
+  background: global.$color-primary-500;
+  font-weight: global.$font-weight-bold;
+  line-height: 1.4; /* 19.6px */
+  padding: 10px 12px;
+  border-radius: 0 4px 4px 0;
+  transition: opacity 0.3s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.p-page-blog__categories {
+  margin-top: 16px;
+}
+
+.p-page-blog__categories-list {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.p-page-blog__category {
+  color: global.$color-primary-500;
+  padding: calc(4px - 1px) calc(8px - 1px);
+  border-radius: 4px;
+  border: 1px solid global.$color-primary-500;
+  background: global.$color-white;
+  font-size: global.rem(14);
+  line-height: 1.4; /* 19.6px */
+  transition: opacity 0.3s;
+
+  &.is-active {
+    color: global.$color-white;
+    background: global.$color-primary-500;
+    font-size: global.rem(14);
+    font-weight: global.$font-weight-bold;
+    line-height: 1.4; /* 19.6px */
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.p-page-blog__link {
+  color: inherit;
+}
+
+// ------------------------------------
+//  ! 検索：アコーディオン
+// ------------------------------------
+.p-page-blog__accordion {
+  &::details-content {
+    interpolate-size: allow-keywords;
+    transition:
+      height 0.5s ease,
+      content-visibility 0.5s ease allow-discrete;
+    height: 0;
+    overflow: clip;
+  }
+
+  &[open]::details-content {
+    height: auto;
+  }
+
+  //矢印
+  &[open] {
+    .p-page-blog__title {
+      &::after {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}
+
+// ------------------------------------
+//  ! 記事一覧
+// ------------------------------------
+
+.p-page-blog__articles {
+  padding-block: 120px;
+  @include global.down("tb") {
+    padding-block: 64px 0;
+  }
+}
+
+.p-page-blog__inner {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.p-page-blog__wrapper {
+  display: flex;
+  position: relative;
+  align-items: flex-start;
+  justify-content: flex-end;
+
+  @include global.down("tb") {
+    padding-left: 0;
+    align-items: center;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.p-page-blog__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 32px;
+
+  @include global.down("sp") {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+}
+
+.p-page-blog__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.p-page-blog__articles-contents {
+  padding-inline: 24px;
+}

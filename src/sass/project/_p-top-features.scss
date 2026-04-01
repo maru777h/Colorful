@@ -1,0 +1,87 @@
+@use "../global" as global;
+
+.p-top-features {
+}
+
+.p-top-features__inner {
+  width: min(100% - 48px, 1140px);
+  margin-inline: auto;
+}
+
+.p-top-features__contents {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+
+  @include global.down("tb") {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 20px;
+  }
+
+  @include global.down("sp") {
+    margin-top: 42px;
+  }
+}
+
+.p-top-features {
+  .c-features-card {
+    @include global.down("tb") {
+      padding: 32px clamp(10px, 1vw, 32px);
+    }
+    @include global.down("sp") {
+      padding: var(--Spacing-Base-32, 32px) var(--Spacing-Base-24, 24px);
+    }
+  }
+}
+
+.p-top-features__button-wrap {
+  text-align: center;
+  margin-top: 64px;
+  @include global.down("sp") {
+    margin-top: 42px;
+  }
+}
+
+.p-top-features__button {
+  @include global.down("sp") {
+    padding: 11px 24px;
+  }
+}
+
+// ------------------------------------
+//  ! アニメーション
+// ------------------------------------
+
+.p-top-features {
+  .c-features-card {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-80deg);
+    transition:
+      transform 0.8s,
+      opacity 0.6s;
+
+    &.is-active {
+      opacity: 1;
+      transform: perspective(1000px) rotateY(0deg);
+    }
+
+    &:nth-child(1) {
+      transition-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      transition-delay: 0.2s;
+      @include global.down("sp") {
+      }
+    }
+
+    &:nth-child(3) {
+      transition-delay: 0.4s;
+      @include global.down("sp") {
+        transition-delay: 0.2s;
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+@use "../global" as global;
+
+.p-page-flow-step {
+
+  .c-section-title {
+    background-color: global.$color-primary-50;
+  }
+}
+
+.p-page-flow-step__content {
+  display: grid;
+  gap: 64px;
+
+  @include global.down(tb) {
+    gap: 42px;
+  }
+}
+
+.p-page-flow-step__list {
+  display: grid;
+  gap: 32px;
+}
+
+.p-page-flow-step__item {}
+
+.p-page-flow-step__card {
+  display: flex;
+  gap: 24px;
+  padding-block: 32px;
+  padding-inline: 32px;
+  border-radius: 4px;
+  background-color: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  @include global.down(tb) {
+    flex-direction: column;
+    padding-inline: 24px;
+  }
+}
+
+.p-page-flow-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.p-page-flow-step__heading {
+  display: flex;
+  align-items: center;
+  column-gap: 24px;
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+
+.p-page-flow-step__number {
+  color: global.$color-primary-500;
+  font-size: global.rem(26);
+}
+
+.p-page-flow-step__title {
+  color: global.$color-gray-900;
+  font-size: global.rem(24);
+}
+
+.p-page-flow-step__text {}
+
+.p-page-flow-step__image {
+  flex-shrink: 0;
+  width: 240px;
+
+  @include global.down(tb) {
+    width: 100%;
+  }
+
+  img {}
+}
+
+// ステップカードのアニメーション用
+
+.p-page-flow-step__item {
+  perspective: 1000px;
+
+  &:nth-child(1) .p-page-flow-step__card {
+    transition-delay: 0s;
+  }
+
+  &:nth-child(2) .p-page-flow-step__card {
+    transition-delay: 0.4s;
+  }
+
+  &:nth-child(3) .p-page-flow-step__card {
+    transition-delay: 0.8s;
+  }
+}
+
+.p-page-flow-step__card {
+  opacity: 0;
+  transform-origin: top center;
+  transform: rotateX(50deg);
+  transition:
+    transform 0.8s,
+    opacity 0.6s;
+
+  @include global.down(tb) {
+    transform: rotateX(30deg);
+    transition-delay: 0s;
+  }
+
+  &.is-active {
+    opacity: 1;
+    transform: rotateX(0deg);
+  }
+}
+
+
+
+// スクロール：Line-bgの位置調整
+
+.p-page-flow-step {
+  .c-section-title {
+    position: relative;
+    background: global.$color-primary-50;
+    z-index: global.$z-index-header; //20
+  }
+}
+
+.p-page-flow-step {
+  position: relative;
+  .l-scroll-bg {
+    &--left {
+      //768~1440
+      top: clamp(-97px, -14.43vw + 110.86px, 1px);
+
+      //1441~1920
+      @media screen and (min-width: 1441px) {
+        top: 50px;
+        z-index: 0;
+      }
+
+      //396~767
+      @include global.down("sp") {
+        top: clamp(-25px, 109.84px - 17.63vw, 40px);
+      }
+      //~395
+      @media screen and (max-width: 395px) {
+        top: clamp(-20px, 420px - 107.69vw, 1px);
+      }
+    }
+  }
+}
+
+.p-page-flow-step__list {
+  position: relative;
+  z-index: global.$z-index-default;
+}

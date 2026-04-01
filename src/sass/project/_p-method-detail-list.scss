@@ -1,0 +1,60 @@
+@use "../global" as global;
+
+.p-method-detail-list {
+  display: flex;
+  justify-content: space-between;
+
+  @include global.down(tb) {
+    flex-direction: column;
+    gap: 22px;
+    padding-inline: 16px;
+  }
+}
+
+.p-method-detail-list__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 240px;
+  padding-block: 24px;
+  padding-inline: 8px;
+  background-color: global.$color-white;
+  
+  @include global.down(tb) {
+    max-width: none;
+    padding-inline: 0;
+  }
+}
+
+.p-method-detail-list__image {
+  max-width: 160px;
+  margin-inline: auto;
+
+  img {
+
+  }
+}
+
+.p-method-detail-list__body {
+  display: grid;
+  gap: 12px;
+}
+
+.p-method-detail-list__heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(global.$line-height-base * 2em);
+  color: global.$color-gray-900;
+  text-align: center;
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    min-height: auto;
+  }
+}
+
+.p-method-detail-list__description {
+  font-size: global.rem(14);
+}

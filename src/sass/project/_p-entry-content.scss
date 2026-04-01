@@ -1,0 +1,236 @@
+@use "../global" as global;
+
+.p-entry-content {
+
+  .wp-block-heading {
+    line-height: global.$line-height-heading;
+  }
+
+  h2.wp-block-heading {
+    margin-top: 16px; // 先頭のとき上の余白消す？
+    margin-bottom: 16px;
+    padding-block: 8px;
+    padding-inline: 24px;
+    color: global.$color-white;
+    font-size: global.rem(28);
+    font-weight: global.$font-weight-bold;
+    border-radius: 4px;
+    background-color: global.$color-primary-500;
+
+    @include global.down(tb) {
+      font-size: global.rem(20);
+    }
+  }
+
+  h3.wp-block-heading {
+    margin-block: 12px;
+    margin-inline: 8px;
+    padding-block: 4px;
+    padding-inline: calc(24px - 4px) 0;
+    font-size: global.rem(20);
+    font-weight: global.$font-weight-medium;
+    border-left: 4px solid global.$color-primary-500;
+
+    @include global.down(tb) {
+      font-size: global.rem(18);
+    }
+  }
+
+  h4.wp-block-heading {
+    margin-block: 8px;
+    margin-inline: 8px;
+    padding-block: 4px calc(8px - 2px);
+    padding-inline: 16px;
+    font-size: global.rem(18);
+    font-weight: global.$font-weight-medium;
+    border-bottom: 2px solid global.$color-primary-500;
+  }
+
+  p {
+    padding-inline: 16px;
+  }
+
+  a {
+    display: inline-block;
+    padding-inline: calc(24px - 16px);
+    color: global.$color-primary-600;
+    font-weight: global.$font-weight-bold;
+    // border-bottom: 1px solid global.$color-primary-500; // underlineへ変更
+    text-decoration: underline;
+    text-underline-offset: 4px; // 調整可能
+    transition: 0.3s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .wp-block-image {
+    margin-inline: auto;
+    max-width: 388px;
+
+    @include global.down(tb) {
+      padding-inline: 16px;
+    }
+
+    img {
+      border-radius: 4px;
+    }
+  }
+
+  .wp-block-quote {
+    margin-block: 0;
+    margin-inline: 24px;
+    padding-block: 24px;
+    padding-inline: calc(24px - 6px - 16px) calc(24px - 16px);
+    border-left: 6px solid global.$color-gray-300;
+    background-color: global.$color-gray-100;
+  }
+
+  .wp-block-table {
+    padding-block: 8px;
+    padding-inline: 24px;
+    border: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    @include global.down(tb) {
+      padding-inline: 0;
+    }
+
+    table {
+      width: max-content;
+      min-width: 100%;
+    }
+
+    tr {
+      border-top: 1px solid global.$color-gray-300;
+      border-bottom: 1px solid global.$color-gray-300;
+    }
+
+    thead {
+      border-bottom: 1px solid global.$color-gray-300;
+      background: global.$color-primary-100;
+    }
+
+    th {
+      padding-block: 4px;
+      font-size: global.rem(14);
+      font-weight: global.$font-weight-bold;
+      border: none;
+    }
+
+    td {
+      padding-block: calc(8px - 1px);
+      // text-align: center;　// 管理画面側で設定
+      font-size: global.rem(14);
+      border: none;
+    }
+  }
+
+  .entry-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px; // 調整可
+  }
+
+  .post-page-numbers {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    height: 36px;
+    min-width: 24px;
+    color: global.$color-primary-500;
+    font-size: global.rem(14);
+    font-weight: global.$font-weight-regular;
+    line-height: global.$line-height-button;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 1px solid global.$color-primary-500;
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.current {
+      color: global.$color-white;
+      background-color: global.$color-primary-500;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.p-entry-content__inner {
+  display: grid;
+  gap: 24px;
+  margin-top: 64px;
+  padding-block: 64px;
+  padding-inline: 48px;
+  border-radius: 4px;
+  background-color: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  @include global.down(tb) {
+    margin-top: 42px;
+    padding-block: 42px;
+    padding-inline: 12px;
+  }
+}
+
+.p-entry-content__inner > ul,
+.p-entry-content__inner > ol {
+  display: grid;
+  gap: 8px;
+}
+
+.p-entry-content__inner > ul {
+  padding-inline: 24px;
+}
+
+.p-entry-content__inner > ol {
+  padding-inline: 42px 24px;
+}
+
+.p-entry-content__inner > ul > li,
+.p-entry-content__inner > ol > li {
+  font-weight: global.$font-weight-bold;
+}
+
+.p-entry-content__inner > ul > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 0;
+
+  &::before {
+    content: '';
+    grid-row: 1 / 3;
+    margin-top: global.rem(10);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: global.$color-primary-500;
+  }
+}
+
+.p-entry-content__inner > ol > li {
+  padding-inline: 9px;
+  list-style-type: decimal;
+
+  &::marker {
+    color: global.$color-primary-500;
+    font-weight: global.$font-weight-bold;
+  }
+}
+
+.p-entry-content__inner ul ul > li,
+.p-entry-content__inner ol ul > li {
+  font-weight: global.$font-weight-regular;
+}

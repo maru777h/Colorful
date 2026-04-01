@@ -1,0 +1,40 @@
+@use "../global" as global;
+
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #1f8c8a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+//鍼
+.loading-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 50vh;
+  background-color: #fff;
+  transform-origin: bottom;
+}
+
+.loading-light {
+  position: absolute;
+  background-color: #fff;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px 5px #ffffff;
+  opacity: 0;
+  transform: scale(0);
+  will-change: opacity scale;
+}
+
+.main {
+  opacity: 0;
+  will-change: opacity;
+}

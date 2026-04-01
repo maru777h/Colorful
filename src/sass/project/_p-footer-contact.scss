@@ -1,0 +1,131 @@
+@use "../global" as global;
+
+//////////////////////
+// footer-contact
+//////////////////////
+
+.p-footer-contact {
+  background-color: global.$color-white;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 120px;
+    background-color: global.$color-primary-100;
+
+    @include global.down(tb) {
+      height: 46px;
+    }
+  }
+
+  &.c-background--page-section {
+    &::before {
+      top: 120px;
+
+      @include global.down(tb) {
+        top: 46px;
+      }
+    }
+  }
+}
+
+.p-footer-contact-flex {
+  margin-top: 64px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+
+  @include global.down(tb) {
+    margin-top: 42px;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+.p-footer-contact-flex-content {
+  padding-inline: calc(64px / global.$width-frame-pc * 100vw);
+  width: calc(558px / global.$width-content-pc * 100%);
+
+  @include global.down(tb) {
+    max-width: 100%;
+    width: 100%;
+    padding-inline: 0;
+  }
+}
+
+.p-footer-contact-flex-content__title1 {
+  color: global.$color-primary-600;
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    font-size: global.rem(18);
+  }
+}
+
+.p-footer-contact-flex-content__text1 {
+  margin-top: 24px;
+
+  @include global.down(tb) {
+    margin-top: 4px;
+  }
+}
+
+.p-footer-contact-flex-content__title2 {
+  margin-top: 64px;
+  color: global.$color-gray-900;
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    margin-top: 64px;
+    font-size: var(--Strong-text-size, 18px);
+  }
+  @include global.down(sp) {
+    margin-top: 33px;
+    font-size: var(--Strong-text-size, 18px);
+  }
+}
+
+.p-footer-contact-flex-content__text2 {
+  margin-top: 16px;
+
+  @include global.down(tb) {
+    margin-top: 4px;
+  }
+}
+
+.p-footer-contact-flex-content__button {
+  margin-top: 24px;
+
+  @include global.down(tb) {
+    text-align: center;
+  }
+}
+
+.p-footer-contact-flex-content__button-link {
+  width: 100%;
+
+  @include global.down(tb) {
+    min-height: 42px;
+  }
+}
+
+.p-footer-contact-flex-form {
+  // max-width: 558px;
+  width: calc(558px / global.$width-content-pc * 100%);
+
+  @include global.down(sp) {
+    max-width: 100%;
+    width: 100%;
+  }
+  @include global.down(tb) {
+    max-width: 100%;
+    width: 100%;
+  }
+}

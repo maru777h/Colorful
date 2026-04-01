@@ -1,0 +1,57 @@
+@use "../global" as global;
+
+.p-about-concept {
+  margin-inline: auto;
+  padding-block: 64px 120px;
+  max-width: global.$width-frame-pc;
+
+  @include global.down(tb) {
+    padding-block: 42px 64px;
+  }
+}
+
+.p-about-concept__content {
+  display: flex;
+  align-items: center;
+  gap: calc(121px / global.$width-frame-pc * 100%);
+
+  @include global.down(tb) {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.p-about-concept__image {
+  flex-shrink: 0;
+  width: calc(611px / global.$width-frame-pc * 100%);
+
+  @include global.down(tb) {
+    width: 100%;
+  }
+}
+
+.p-about-concept__body {
+  display: grid;
+  gap: 32px;
+  padding-right: 24px;
+  max-width: calc(558px + 24px);
+
+  @include global.down(tb) {
+    gap: 16px;
+    margin-inline: auto;
+    padding-right: 0;
+    width: min(100% - 24px * 2, 1140px);
+  }
+}
+
+.p-about-concept__heading {
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down(tb) {
+    font-size: global.rem(181);
+  }
+}
+
+.p-about-concept__description {
+}

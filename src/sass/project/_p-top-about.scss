@@ -1,0 +1,65 @@
+@use "../global" as global;
+.p-about {
+  background: linear-gradient(135deg, #fdf0e8 0%, #fde8ee 100%);
+}
+
+.p-about__inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 40px;
+
+  @include global.down(sp) {
+    flex-direction: column;
+    padding: 48px 20px;
+    gap: 32px;
+  }
+}
+
+.p-about__image {
+  flex-shrink: 0;
+  width: 420px;
+
+  @include global.down(sp) {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+.p-about__image img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  display: block;
+}
+
+.p-about__body {
+  flex: 1;
+}
+
+.p-about__title {
+  font-size: global.rem(28);
+  font-weight: global.$font-weight-bold;
+  line-height: 1.6;
+  color: global.$color-text;
+  margin-bottom: 24px;
+
+  @include global.down(sp) {
+    font-size: global.rem(22);
+  }
+}
+
+.p-about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.p-about__text p {
+  font-size: global.rem(15);
+  line-height: 1.8;
+  color: global.$color-text;
+}

@@ -1,0 +1,141 @@
+@use "./functions" as global;
+
+// ------------------------------------
+//  ! color
+// ------------------------------------
+:root {
+  --color-primary-500: #2ca6a4;
+  --color-primary-600: #1f8c8a;
+  --color-primary-300: #8fd3ce;
+  --color-primari-100: #e8f7f6;
+  --color-primary-50: #f8fcfc;
+  --color-accent-500: #f2a839;
+  --color-accent-600: #e08f22;
+  --color-gray-900: #2b2b2b;
+  --color-gray-700: #3a3a3a;
+  --color-gray-500: #8c8c8c;
+  --color-gray-300: #dadada;
+  --color-gray-100: #f5f5f5;
+  --color-white: #ffffff;
+  --color-background: #fdfdfd;
+  --color-body-front: #8fd3ce;
+  --color-body-back: #b3e5df;
+}
+
+// ------------------------------------
+//  ! font-family
+// ------------------------------------
+:root {
+  --font-family-base: "Noto Sans JP", sans-serif;
+  // --font-family-en: ;
+}
+
+// ------------------------------------
+//  ! font-size
+// ------------------------------------
+:root {
+  // text-size
+  --font-size-base: global.rem(16);
+  --font-size-heading-1-pc: global.rem(42);
+  --font-size-heading-1-sp: global.rem(32);
+  --font-size-heading-2-pc: global.rem(28);
+  --font-size-heading-2-sp: global.rem(20);
+  --font-size-heading-3-pc: global.rem(20);
+  --font-size-heading-3-sp: global.rem(18);
+  --font-size-body-m-pc: global.rem(16);
+  --font-size-body-m-sp: global.rem(16);
+  --font-size-body-s-pc: global.rem(14);
+  --font-size-body-s-sp: global.rem(14);
+  --font-size-caption-pc: global.rem(12);
+  --font-size-caption-sp: global.rem(12);
+  --font-size-button-text-pc: global.rem(14);
+  --font-size-button-text-sp: global.rem(14);
+  --font-size-section-label-pc: global.rem(14);
+  --font-size-section-label-sp: global.rem(12);
+  --font-size-label-pc: global.rem(14);
+  --font-size-label-sp: global.rem(14);
+
+  /* STRONG text-size */
+  --strong-text-size-24: global.rem(24);
+  --strong-text-size-22: global.rem(22);
+  --strong-text-size-20: global.rem(20);
+  --strong-text-size-18: global.rem(18);
+  --strong-text-size-16: global.rem(16);
+  --strong-text-size-14: global.rem(14);
+  --strong-text-size-12: global.rem(12);
+}
+
+// ------------------------------------
+//  ! font-weight
+// ------------------------------------
+:root {
+  --weight-bold: "Bold";
+  --weight-medium: "Medium";
+  --weight-regular: "Regular";
+  --font-weight-base: 400;
+  --font-weight-bold: 700;
+}
+
+// ------------------------------------
+//  ! line-height
+// ------------------------------------
+:root {
+  --line-height-base: 1.7;
+}
+
+// ------------------------------------
+//  ! spacing
+// ------------------------------------
+:root {
+  --spacing-base-4-pc: global.rem(4);
+  --spacing-base-4-sp: global.rem(4);
+  --spacing-base-8-pc: global.rem(8);
+  --spacing-base-8-sp: global.rem(8);
+  --spacing-base-12-pc: global.rem(12);
+  --spacing-base-12-sp: global.rem(12);
+  --spacing-base-16-pc: global.rem(16);
+  --spacing-base-16-sp: global.rem(16);
+  --spacing-base-24-pc: global.rem(24);
+  --spacing-base-24-sp: global.rem(24);
+  --spacing-base-32-pc: global.rem(32);
+  --spacing-base-32-sp: global.rem(32);
+  --spacing-section-40-pc: global.rem(40);
+  --spacing-section-40-sp: global.rem(32);
+  --spacing-section-48-pc: global.rem(48);
+  --spacing-section-48-sp: global.rem(40);
+  --spacing-section-64-pc: global.rem(64);
+  --spacing-section-64-sp: global.rem(42);
+  --spacing-section-120-pc: global.rem(120);
+  --spacing-section-120-sp: global.rem(64);
+  --spacing-layout-margin-pc: global.rem(150);
+  --spacing-layout-margin-sp: global.rem(24);
+  --spacing-layout-padding-pc: global.rem(0);
+  --spacing-layout-padding-sp: global.rem(24);
+  --spacing-layout-contents-pc: global.rem(1140);
+  --spacing-layout-contents-sp: global.rem(342);
+  --spacing-layout-design-pc: global.rem(1440);
+  --spacing-layout-design-sp: global.rem(390);
+}
+
+// ------------------------------------
+//  ! breakpoints
+// ------------------------------------
+$breakpoints: (
+  sp: "screen and (max-width: 767px)",
+  // スマホ以下の場合
+  tb: "screen and (max-width: 1023px)",
+  // タブレット以下の場合
+);
+
+// ------------------------------------
+//  ! z-index
+// ------------------------------------
+:root {
+  --z-index-loading: 300;
+  --z-index-modal: 100;
+  --z-index-drawer: 40;
+  --z-index-floating: 30;
+  --z-index-header: 20;
+  --z-index-footer: 10;
+  --z-index-default: 1;
+}

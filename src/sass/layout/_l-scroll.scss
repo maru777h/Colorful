@@ -1,0 +1,75 @@
+@use "../global" as global;
+
+// ------------------------------------
+//  ! 箱共通設定
+// ------------------------------------
+
+.l-scroll-bg {
+  position: absolute;
+  width: 100%;
+  z-index: global.$z-index-default; //1
+  pointer-events: none;
+
+  @include global.down("sp") {
+    max-width: 767px;
+    width: 100%;
+  }
+
+  &--left,
+  &--right {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+// ------------------------------------
+//  ! Line 共通設定
+// ------------------------------------
+
+.l-scroll-line__pc,
+.l-scroll-line__sp {
+  svg {
+    path {
+      opacity: 0;
+      stroke-width: 3px;
+
+      @media screen and (min-width: 1441px) {
+        stroke-width: 2px;
+      }
+      @media screen and (max-width: 767px) {
+        stroke-width: 4px;
+      }
+      @media screen and (max-width: 600px) {
+        stroke-width: 6px;
+      }
+      //~395
+      @media screen and (max-width: 395px) {
+        stroke-width: 2px;
+      }
+    }
+  }
+}
+
+// ------------------------------------
+//  ! Line PC
+// ------------------------------------
+
+.l-scroll-line__pc {
+  aspect-ratio: 1440 / 520;
+
+  @media screen and (max-width: 395px) {
+    display: none;
+  }
+}
+
+// ------------------------------------
+//  ! Line SP
+// ------------------------------------
+.l-scroll-line__sp {
+  aspect-ratio: 390 / 274;
+  display: none;
+
+  @media screen and (max-width: 395px) {
+    display: block;
+  }
+}

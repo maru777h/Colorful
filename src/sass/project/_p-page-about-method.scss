@@ -1,0 +1,59 @@
+@use "../global" as global;
+
+.p-page-about-method {}
+
+.p-page-about-method__content {
+  display: grid;
+  gap: 64px;
+
+  @include global.down(tb) {
+    gap: 42px;
+  }
+}
+
+.p-page-about-method__lead {}
+
+.p-page-about-method__list {
+  display: grid;
+  gap: 32px;
+  // padding-inline: 64px;
+
+  @include global.down(tb) {
+    padding-inline: 0;
+  }
+}
+
+.p-option-item__heading {
+  padding-block: 4px;
+  padding-inline: 24px;
+  color: global.$color-white;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+  border-radius: 4px;
+  background-color: global.$color-primary-500;
+
+  @include global.down(sp) {
+    padding-inline: 16px;
+  }
+}
+
+.p-option-item__description {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  padding-inline: 24px;
+
+  + .p-option-item__description {
+    margin-top: 8px;
+  }
+
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    margin-top: global.rem(10);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: global.$color-primary-500;
+  }
+}

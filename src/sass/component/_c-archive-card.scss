@@ -1,0 +1,114 @@
+@use "../global" as global;
+
+.c-archive-card {
+  max-width: 360px;
+  min-height: 445px;
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+
+ 
+
+  @include global.down("sp") {
+    max-width: 600px;
+    min-height: 435px;
+    margin-inline: auto;
+  }
+
+  a {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    &:hover {
+      .c-archive-card__label {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+.c-archive-card__item {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.c-archive-card__image {
+  max-width: 296px;
+  height: auto;
+  overflow: hidden;
+  border-radius: 4px;
+
+  @include global.down("sp") {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  img {
+    aspect-ratio: 295/166;
+    transition: transform 0.3s;
+
+    @include global.down("sp") {
+      aspect-ratio: 277/156;
+    }
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.c-archive-card__title {
+  margin-top: 16px;
+  color: global.$color-gray-700;
+  font-size: global.rem(18);
+  font-weight: global.$font-weight-bold;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.c-archive-card__info {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.c-archive-card__body {
+  margin-top: auto;
+}
+
+.c-archive-card__date {
+  color: global.$color-gray-700;
+  font-size: global.rem(14);
+}
+
+.c-archive-card__label {
+  color: global.$color-primary-600;
+  font-size: global.rem(14);
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-primary-100;
+  padding: var(--Spacing-Base-4, 4px) var(--Spacing-Base-8, 8px);
+  font-weight: global.$font-weight-medium;
+  line-height: 1.4; /* 19.6px */
+  transition: opacity 0.3s;
+}
+
+.c-archive-card__text {
+  color: global.$color-gray-700;
+  margin-top: 8px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+}

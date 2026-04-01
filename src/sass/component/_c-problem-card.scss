@@ -1,0 +1,57 @@
+@use "../global" as global;
+
+.c-problem-card {
+  width: clamp(322px, 5.06vw + 270.14px, 343px);
+  padding-block: 24px;
+  padding-inline: clamp(14px, 2.41vw - 10.7px, 24px);
+  border-radius: var(--Spacing-Base-4, 4px);
+  background: global.$color-white;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+
+  @include global.down("sp") {
+    max-width: 280px;
+    padding: var(--Spacing-Base-8, 8px);
+    gap: 13px;
+  }
+
+  &.is-active {
+    background: global.$color-primary-100;
+    box-shadow: none;
+  }
+}
+
+.c-problem-card__title {
+  color: global.$color-gray-900;
+  font-size: global.rem(24);
+  font-weight: global.$font-weight-bold;
+
+  @include global.down("sp") {
+    font-size: global.rem(18);
+  }
+}
+
+.c-problem-card__list {
+}
+
+.c-problem-card__item {
+  font-size: global.rem(14);
+  display: flex;
+  align-items: center;
+  line-height: 1.723; //1.7->1.723
+
+  &::before {
+    content: "";
+    display: inline-block;
+    background: #000;
+    border-radius: 100vh;
+    width: 4px;
+    aspect-ratio: 1/1;
+    margin-right: 10px;
+  }
+}
